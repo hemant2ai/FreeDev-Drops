@@ -1,8 +1,11 @@
 {
-  "generated_at": "2026-11-28T10:40:24.627066+00:00",
+  "generated_at": "2026-11-28T10:41:28.589733+00:00",
   "as_of_date": "2026-11-28",
   "total": 44,
-  "broken_links": [],
+  "broken_links": [
+    "Kaggle Notebooks (Free GPU/TPU) (https://www.kaggle.com/code): HTTP 404",
+    "Azure for Students (https://azure.microsoft.com/en-us/free/students/): The read operation timed out"
+  ],
   "drops": [
     {
       "Title": "Google AI Studio (Gemini API Free Tier)",
