@@ -1,0 +1,100 @@
+# 🎁 FreeDev-Drops — Verified Free Cloud Credits, AI APIs & Student Perks
+
+[![CI Validation & Tests](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/ci.yml/badge.svg)](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/ci.yml)
+[![Daily Status Check](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/daily-check.yml/badge.svg)](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/daily-check.yml)
+
+**A clean, scam-free, centralized directory of legitimate developer giveaways — free AI APIs, GPUs, cloud credits, student packs, domains, open-source perks, hackathons, and paid mentorship programs.**
+
+- **Interactive Web Portal (GitHub Pages):** [`https://hemant2ai.github.io/FreeDev-Drops/`](https://hemant2ai.github.io/FreeDev-Drops/)
+- **Master Dataset:** [`drops.csv`](drops.csv) & [`data/drops.json`](data/drops.json)
+- **Suggest a Verified Perk:** [Submit a Drop](https://github.com/hemant2ai/FreeDev-Drops/issues/new/choose)
+
+---
+
+## 📊 Live Snapshot
+
+<!-- DROPS_STATS:START -->
+- **Last Verified:** 2026-11-28 (UTC)
+- **Total Verified Perks & Free Drops:** 44 (`40` active, `4` seasonal, `0` expiring soon)
+- **Student-Focused Perks:** 14
+- **Categories:** Cloud & Hosting (`11`), Student Perks (`9`), AI & LLMs (`6`), Hackathons & Swag (`5`), DevTools & CI (`4`), Startup Credits (`3`), Open Source Perks (`3`), Learning & Certs (`3`)
+<!-- DROPS_STATS:END -->
+
+---
+
+## 🎁 Verified Free Developer Drops
+
+<!-- DROPS_TABLE:START -->
+| Title | Provider | Category | Estimated Value | Eligibility | Status | Claim |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Google AI Studio (Gemini API Free Tier)** | Google | AI & LLMs | Free API Tier | Everyone | `Active` | [Claim](https://aistudio.google.com/) |
+| **Google Cloud Always Free + $300 Trial** | Google Cloud | Cloud & Hosting | $300 Credits + Always Free | Everyone | `Active` | [Claim](https://cloud.google.com/free) |
+| **Google Cloud for Startups** | Google Cloud | Startup Credits | Up to $200k–$350k Credits | Startups | `Active` | [Claim](https://cloud.google.com/startup) |
+| **Kaggle Notebooks (Free GPU/TPU)** | Kaggle | AI & LLMs | Free Weekly GPU/TPU | Everyone | `Active` | [Claim](https://www.kaggle.com/code) |
+| **Google Colab Free Tier** | Google | AI & LLMs | Free Cloud GPUs | Everyone | `Active` | [Claim](https://colab.research.google.com/) |
+| **Hugging Face Free Spaces & Models** | Hugging Face | AI & LLMs | Free Hosting + Models | Everyone | `Active` | [Claim](https://huggingface.co/spaces) |
+| **GroqCloud Free Developer Tier** | Groq | AI & LLMs | Free Fast Inference API | Everyone | `Active` | [Claim](https://console.groq.com/) |
+| **GitHub Student Developer Pack** | GitHub | Student Perks | Thousands in Free Tools | Students | `Active` | [Claim](https://education.github.com/pack) |
+| **GitHub Copilot Free Tier & Student Pro** | GitHub | AI & LLMs | Free AI Coding Assistant | Students & Everyone | `Active` | [Claim](https://github.com/features/copilot) |
+| **GitHub Actions Free Minutes** | GitHub | DevTools & CI | Unlimited on Public Repos | Everyone | `Active` | [Claim](https://github.com/features/actions) |
+| **GitHub Codespaces Free Quota** | GitHub | DevTools & CI | Free Monthly Cloud Dev Hours | Everyone | `Active` | [Claim](https://github.com/features/codespaces) |
+| **GitHub Pages Free Hosting** | GitHub | Cloud & Hosting | Free Static Site Hosting | Everyone | `Active` | [Claim](https://pages.github.com/) |
+| **Cloudflare Workers & Pages Free Tier** | Cloudflare | Cloud & Hosting | Free Edge Hosting + Workers | Everyone | `Active` | [Claim](https://workers.cloudflare.com/) |
+| **Oracle Cloud Always Free** | Oracle Cloud | Cloud & Hosting | Free ARM VMs (4 OCPU / 24GB) | Everyone | `Active` | [Claim](https://www.oracle.com/cloud/free/) |
+| **AWS Free Tier** | Amazon Web Services | Cloud & Hosting | 12-Month + Always Free | Everyone | `Active` | [Claim](https://aws.amazon.com/free/) |
+| **AWS Activate for Startups** | Amazon Web Services | Startup Credits | Up to $100k Credits | Startups | `Active` | [Claim](https://aws.amazon.com/activate/) |
+| **Azure for Students** | Microsoft Azure | Student Perks | $100 Credits (No Card) | Students | `Active` | [Claim](https://azure.microsoft.com/en-us/free/students/) |
+| **Microsoft for Startups Founders Hub** | Microsoft | Startup Credits | Up to $150k Azure Credits | Startups | `Active` | [Claim](https://www.microsoft.com/en-us/startups) |
+| **DigitalOcean GitHub Student Offer** | DigitalOcean | Student Perks | $200 Platform Credit | Students | `Active` | [Claim](https://www.digitalocean.com/github-students) |
+| **Vercel Hobby Free Tier** | Vercel | Cloud & Hosting | Free Frontend & Next.js Hosting | Everyone | `Active` | [Claim](https://vercel.com/pricing) |
+| **Netlify Starter Free Tier** | Netlify | Cloud & Hosting | Free Static + Edge Hosting | Everyone | `Active` | [Claim](https://www.netlify.com/pricing/) |
+| **Render Free Web Services** | Render | Cloud & Hosting | Free Web Apps & Static Sites | Everyone | `Active` | [Claim](https://render.com/pricing) |
+| **Supabase Free Plan** | Supabase | Cloud & Hosting | Free Postgres + Auth + Storage | Everyone | `Active` | [Claim](https://supabase.com/pricing) |
+| **Neon Serverless Postgres Free Tier** | Neon | Cloud & Hosting | Free Serverless Postgres | Everyone | `Active` | [Claim](https://neon.tech/pricing) |
+| **MongoDB Atlas Free & Student Credits** | MongoDB | Cloud & Hosting | Free M0 Cluster + $50 Student | Everyone & Students | `Active` | [Claim](https://www.mongodb.com/students) |
+| **JetBrains Free Educational Licenses** | JetBrains | Student Perks | All Pro IDEs Free | Students & Educators | `Active` | [Claim](https://www.jetbrains.com/community/education/) |
+| **Figma Education Free Plan** | Figma | Student Perks | Free Figma Professional | Students & Educators | `Active` | [Claim](https://www.figma.com/education/) |
+| **Notion Plus Education Plan** | Notion | Student Perks | Free Notion Plus | Students & Educators | `Active` | [Claim](https://www.notion.so/product/notion-for-education) |
+| **Canva for Education** | Canva | Student Perks | Free Design Suite | Students & Teachers | `Active` | [Claim](https://www.canva.com/education/) |
+| **Namecheap Free Domain (GitHub Pack)** | Namecheap | Student Perks | 1 Year Free .me Domain + SSL | Students | `Active` | [Claim](https://nc.me/) |
+| **Tailscale Personal Free Plan** | Tailscale | DevTools & CI | Free Mesh VPN (100 Devices) | Everyone | `Active` | [Claim](https://tailscale.com/pricing) |
+| **Sentry Developer & Open Source Plan** | Sentry | Open Source Perks | Free Error Monitoring | Everyone & OSS | `Active` | [Claim](https://sentry.io/for/open-source/) |
+| **1Password for Open Source** | 1Password | Open Source Perks | Free Team Password Manager | Open Source | `Active` | [Claim](https://github.com/1Password/1password-teams-open-source) |
+| **Algolia Open Source DocSearch** | Algolia | Open Source Perks | Free Docs Search | Open Source | `Active` | [Claim](https://docsearch.algolia.com/) |
+| **Postman Student Expert Program** | Postman | Student Perks | Free Badges & API Training | Students | `Active` | [Claim](https://www.postman.com/student-program/) |
+| **Docker Personal Free Tier** | Docker | DevTools & CI | Free Docker Desktop & Hub | Everyone | `Active` | [Claim](https://www.docker.com/pricing/) |
+| **Google Summer of Code (GSoC)** | Google | Hackathons & Swag | $1,500–$6,600 Paid Stipend | Students & New OSS Contributors | `Seasonal` | [Claim](https://summerofcode.withgoogle.com/) |
+| **Outreachy Paid Open Source Internships** | Outreachy | Hackathons & Swag | $7,000 Paid Stipend | Underrepresented Tech Contributors | `Seasonal` | [Claim](https://www.outreachy.org/) |
+| **LFX Mentorship Program** | Linux Foundation | Hackathons & Swag | Paid Stipend + Mentorship | Students & Devs | `Seasonal` | [Claim](https://mentorship.lfx.linuxfoundation.org/) |
+| **Major League Hacking (MLH)** | MLH | Hackathons & Swag | Free Hackathons + Swag + Prizes | Students & Early Devs | `Active` | [Claim](https://mlh.io/seasons/2026/events) |
+| **Hacktoberfest Annual Event** | DigitalOcean & Community | Hackathons & Swag | Digital Badges + OSS Rewards | Everyone | `Seasonal` | [Claim](https://hacktoberfest.com/) |
+| **freeCodeCamp Free Certifications** | freeCodeCamp | Learning & Certs | 100% Free Verified Certs | Everyone | `Active` | [Claim](https://www.freecodecamp.org/) |
+| **CS50 Free OpenCourseWare** | Harvard University | Learning & Certs | Free World-Class CS Courses | Everyone | `Active` | [Claim](https://cs50.harvard.edu/) |
+| **Full Stack Open** | University of Helsinki | Learning & Certs | Free Full-Stack Course + Cert | Everyone | `Active` | [Claim](https://fullstackopen.com/en/) |
+<!-- DROPS_TABLE:END -->
+
+---
+
+## 💻 Run Locally
+
+Zero external packages required (Python standard library only):
+
+```bash
+git clone https://github.com/hemant2ai/FreeDev-Drops.git
+cd FreeDev-Drops
+
+# 1. Validate dataset, refresh statuses, export JSON, and update README
+python updater.py
+
+# 2. Search & filter from terminal
+python filter.py --eligibility Students
+python filter.py --category "AI & LLMs"
+
+# 3. View category stats
+python stats.py
+
+# 4. Launch the interactive portal locally
+python -m http.server 8000
+```
+
+⭐ **If FreeDev-Drops helped you save money or claim free developer credits, star and share it!**

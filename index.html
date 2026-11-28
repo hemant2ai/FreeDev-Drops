@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeDev-Drops — Verified Free Cloud Credits, AI APIs &amp; Student Perks</title>
+  <style>
+    :root {
+      --bg: #080d19;
+      --surface: #11182c;
+      --surface-2: #18223e;
+      --border: #253459;
+      --text: #eef2ff;
+      --muted: #98a7cc;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #122b49 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.96rem; max-width: 700px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--accent); }
+    .btn-primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+    .chip.active { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: #fff; }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 2fr repeat(4, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 980px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls input { grid-column: 1 / -1; }
+    }
+
+    .controls input, .controls select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.89rem;
+      outline: none;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 940px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: middle; }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .title-main { font-weight: 700; color: #fff; }
+    .sub-text { color: var(--muted); font-size: 0.8rem; margin-top: 2px; max-width: 360px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-val { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .badge-cat { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+    .badge-active { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .badge-seasonal { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+
+    .track-btn {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .track-btn.claimed { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.5); color: #4ade80; }
+
+    .claim-link {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.83rem;
+      white-space: nowrap;
+    }
+    .claim-link:hover { background: #0284c7; color: #fff; }
+    .empty-state { text-align: center; padding: 38px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>FreeDev-Drops</h1>
+        <p class="subtitle">
+          A verified, zero-spam directory of legitimate free developer giveaways — cloud credits, AI API tiers, free GPUs, student packs, hackathons, and open-source perks.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="drops.csv" download>Download CSV</a>
+        <a class="btn" href="https://github.com/hemant2ai/FreeDev-Drops" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a class="btn btn-primary" href="https://github.com/hemant2ai/FreeDev-Drops/issues/new/choose" target="_blank" rel="noopener noreferrer">+ Submit Drop</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Verified Free Drops</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AI &amp; GPU Perks</div>
+        <div class="kpi-value" id="kpi-ai">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Student Perks</div>
+        <div class="kpi-value" id="kpi-students">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">My Claimed Drops</div>
+        <div class="kpi-value" id="kpi-claimed">0</div>
+      </div>
+    </section>
+
+    <div class="chips" aria-label="Quick filters">
+      <button type="button" class="chip active" id="chip-all">All Drops</button>
+      <button type="button" class="chip" id="chip-ai">🤖 Free AI &amp; GPUs</button>
+      <button type="button" class="chip" id="chip-cloud">☁️ Cloud &amp; Hosting</button>
+      <button type="button" class="chip" id="chip-students">🎓 Students</button>
+      <button type="button" class="chip" id="chip-startups">🚀 Startup Credits</button>
+      <button type="button" class="chip" id="chip-oss">💻 Open Source</button>
+      <button type="button" class="chip" id="chip-swag">🎁 Hackathons &amp; Swag</button>
+      <button type="button" class="chip" id="chip-claimed">✓ My Claimed</button>
+    </div>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search perk, provider, tag (e.g. gpu, postgres, domain)..." />
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+      </select>
+      <select id="elig-filter" aria-label="Filter by eligibility">
+        <option value="all">All Eligibility</option>
+        <option value="Everyone">Open to Everyone</option>
+        <option value="Students">Students</option>
+        <option value="Startups">Startups</option>
+        <option value="Open Source">Open Source</option>
+      </select>
+      <select id="status-filter" aria-label="Filter by status">
+        <option value="open">Active + Seasonal</option>
+        <option value="all">All Statuses</option>
+        <option value="Active">Active Only</option>
+        <option value="Seasonal">Seasonal Only</option>
+      </select>
+      <select id="sort-by" aria-label="Sort drops">
+        <option value="category">Sort: Category</option>
+        <option value="title">Sort: Title A–Z</option>
+      </select>
+    </div>
+
+    <div class="meta-bar">
+      <span id="result-count">Loading verified developer drops...</span>
+      <div>
+        <span id="last-updated" style="margin-right: 10px;"></span>
+        <button type="button" class="btn btn-sm" id="copy-link-btn">Copy Share Link</button>
+        <button type="button" class="btn btn-sm" id="reset-btn">Reset</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Drop / Perk</th>
+            <th>Category</th>
+            <th>Value</th>
+            <th>Eligibility</th>
+            <th>Status</th>
+            <th>Tracker</th>
+            <th>Official Link</th>
+          </tr>
+        </thead>
+        <tbody id="drops-body"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" hidden>
+        No perks matched your filters. Click "Reset" to browse all verified drops.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLAIMED_KEY = "freedev_drops_claimed_v1";
+    let allDrops = [];
+    let claimed = loadClaimed();
+    let claimedOnly = false;
+
+    function loadClaimed() {
+      try {
+        const raw = localStorage.getItem(CLAIMED_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveClaimed() {
+      try { localStorage.setItem(CLAIMED_KEY, JSON.stringify([...claimed])); } catch (_) {}
+      document.getElementById("kpi-claimed").textContent = String(claimed.size);
+    }
+
+    async function loadData() {
+      const resp = await fetch("data/drops.json", { cache: "no-store" });
+      const payload = await resp.json();
+      allDrops = payload.drops || [];
+      if (payload.as_of_date) {
+        document.getElementById("last-updated").textContent = `Last verified: ${payload.as_of_date}`;
+      }
+    }
+
+    function populateControls() {
+      const cats = [...new Set(allDrops.map(d => d["Category"]).filter(Boolean))].sort();
+      const catSel = document.getElementById("category-filter");
+      cats.forEach(c => {
+        const o = document.createElement("option");
+        o.value = c;
+        o.textContent = c;
+        catSel.appendChild(o);
+      });
+
+      document.getElementById("kpi-total").textContent = String(allDrops.length);
+      document.getElementById("kpi-ai").textContent = String(allDrops.filter(d => d["Category"] === "AI & LLMs").length);
+      document.getElementById("kpi-students").textContent = String(allDrops.filter(d => (d["Eligibility"] || "").toLowerCase().includes("student")).length);
+      document.getElementById("kpi-claimed").textContent = String(claimed.size);
+    }
+
+    function applyQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("claimed") === "1") claimedOnly = true;
+      const map = { q: "search", category: "category-filter", eligibility: "elig-filter", status: "status-filter", sort: "sort-by" };
+      for (const [k, id] of Object.entries(map)) {
+        const val = params.get(k);
+        if (!val) continue;
+        const el = document.getElementById(id);
+        if (el.tagName === "INPUT" || [...el.options].some(o => o.value === val)) el.value = val;
+      }
+    }
+
+    function syncUrl() {
+      const defaults = { q: "", category: "all", eligibility: "all", status: "open", sort: "category" };
+      const values = {
+        q: document.getElementById("search").value.trim(),
+        category: document.getElementById("category-filter").value,
+        eligibility: document.getElementById("elig-filter").value,
+        status: document.getElementById("status-filter").value,
+        sort: document.getElementById("sort-by").value
+      };
+      const params = new URLSearchParams();
+      for (const [k, v] of Object.entries(values)) {
+        if (v && v !== defaults[k]) params.set(k, v);
+      }
+      if (claimedOnly) params.set("claimed", "1");
+      const qs = params.toString();
+      history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+    }
+
+    function updateChips() {
+      const q = document.getElementById("search").value.trim();
+      const cat = document.getElementById("category-filter").value;
+      const elig = document.getElementById("elig-filter").value;
+      const isAll = !q && cat === "all" && elig === "all" && !claimedOnly;
+      document.getElementById("chip-all").classList.toggle("active", isAll);
+      document.getElementById("chip-ai").classList.toggle("active", cat === "AI & LLMs");
+      document.getElementById("chip-cloud").classList.toggle("active", cat === "Cloud & Hosting");
+      document.getElementById("chip-students").classList.toggle("active", elig === "Students");
+      document.getElementById("chip-startups").classList.toggle("active", cat === "Startup Credits");
+      document.getElementById("chip-oss").classList.toggle("active", cat === "Open Source Perks");
+      document.getElementById("chip-swag").classList.toggle("active", cat === "Hackathons & Swag");
+      document.getElementById("chip-claimed").classList.toggle("active", claimedOnly);
+    }
+
+    function render() {
+      syncUrl();
+      updateChips();
+
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const cat = document.getElementById("category-filter").value;
+      const elig = document.getElementById("elig-filter").value;
+      const st = document.getElementById("status-filter").value;
+      const sort = document.getElementById("sort-by").value;
+
+      const filtered = allDrops.filter(d => {
+        if (st === "open" && d["Status"] === "Expired") return false;
+        if (st !== "open" && st !== "all" && d["Status"] !== st) return false;
+        if (cat !== "all" && d["Category"] !== cat) return false;
+        if (elig !== "all" && !(d["Eligibility"] || "").toLowerCase().includes(elig.toLowerCase())) return false;
+        if (claimedOnly && !claimed.has(d["Title"])) return false;
+        if (q) {
+          const hay = `${d["Title"]} ${d["Provider"]} ${d["Category"]} ${d["Estimated Value"]} ${d["Tags"]} ${d["Notes"]}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "title") return a["Title"].localeCompare(b["Title"]);
+        return a["Category"].localeCompare(b["Category"]) || a["Title"].localeCompare(b["Title"]);
+      });
+
+      document.getElementById("result-count").textContent = `Showing ${filtered.length} of ${allDrops.length} verified drops`;
+      document.getElementById("empty-state").hidden = filtered.length > 0;
+      const tbody = document.getElementById("drops-body");
+      tbody.innerHTML = "";
+
+      for (const d of filtered) {
+        const tr = document.createElement("tr");
+
+        const tdTitle = document.createElement("td");
+        const main = document.createElement("div");
+        main.className = "title-main";
+        main.textContent = d["Title"];
+        const sub = document.createElement("div");
+        sub.className = "sub-text";
+        sub.textContent = `${d["Provider"]} · ${d["Notes"]}`;
+        tdTitle.append(main, sub);
+
+        const tdCat = document.createElement("td");
+        const cb = document.createElement("span");
+        cb.className = "badge badge-cat";
+        cb.textContent = d["Category"];
+        tdCat.appendChild(cb);
+
+        const tdVal = document.createElement("td");
+        const vb = document.createElement("span");
+        vb.className = "badge badge-val";
+        vb.textContent = d["Estimated Value"];
+        tdVal.appendChild(vb);
+
+        const tdElig = document.createElement("td");
+        tdElig.textContent = d["Eligibility"];
+
+        const tdStat = document.createElement("td");
+        const sb = document.createElement("span");
+        sb.className = d["Status"] === "Seasonal" ? "badge badge-seasonal" : "badge badge-active";
+        sb.textContent = d["Status"];
+        tdStat.appendChild(sb);
+
+        const tdTrack = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isClaimed = claimed.has(d["Title"]);
+        btn.className = `track-btn${isClaimed ? " claimed" : ""}`;
+        btn.textContent = isClaimed ? "✓ Claimed" : "Mark Claimed";
+        btn.addEventListener("click", () => {
+          if (claimed.has(d["Title"])) claimed.delete(d["Title"]);
+          else claimed.add(d["Title"]);
+          saveClaimed();
+          render();
+        });
+        tdTrack.appendChild(btn);
+
+        const tdUrl = document.createElement("td");
+        if (/^https?:\/\//i.test(d["Official URL"] || "")) {
+          const a = document.createElement("a");
+          a.className = "claim-link";
+          a.href = d["Official URL"];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "Claim ↗";
+          tdUrl.appendChild(a);
+        } else {
+          tdUrl.textContent = "—";
+        }
+
+        tr.append(tdTitle, tdCat, tdVal, tdElig, tdStat, tdTrack, tdUrl);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById("search").value = "";
+      document.getElementById("category-filter").value = "all";
+      document.getElementById("elig-filter").value = "all";
+      document.getElementById("status-filter").value = "open";
+      document.getElementById("sort-by").value = "category";
+      claimedOnly = false;
+    }
+
+    async function init() {
+      await loadData();
+      populateControls();
+      applyQueryParams();
+      render();
+
+      ["search", "category-filter", "elig-filter", "status-filter", "sort-by"].forEach(id => {
+        document.getElementById(id).addEventListener("input", render);
+        document.getElementById(id).addEventListener("change", render);
+      });
+
+      document.getElementById("chip-all").addEventListener("click", () => { resetFilters(); render(); });
+      document.getElementById("chip-ai").addEventListener("click", () => {
+        const el = document.getElementById("category-filter");
+        el.value = el.value === "AI & LLMs" ? "all" : "AI & LLMs";
+        render();
+      });
+      document.getElementById("chip-cloud").addEventListener("click", () => {
+        const el = document.getElementById("category-filter");
+        el.value = el.value === "Cloud & Hosting" ? "all" : "Cloud & Hosting";
+        render();
+      });
+      document.getElementById("chip-students").addEventListener("click", () => {
+        const el = document.getElementById("elig-filter");
+        el.value = el.value === "Students" ? "all" : "Students";
+        render();
+      });
+      document.getElementById("chip-startups").addEventListener("click", () => {
+        const el = document.getElementById("category-filter");
+        el.value = el.value === "Startup Credits" ? "all" : "Startup Credits";
+        render();
+      });
+      document.getElementById("chip-oss").addEventListener("click", () => {
+        const el = document.getElementById("category-filter");
+        el.value = el.value === "Open Source Perks" ? "all" : "Open Source Perks";
+        render();
+      });
+      document.getElementById("chip-swag").addEventListener("click", () => {
+        const el = document.getElementById("category-filter");
+        el.value = el.value === "Hackathons & Swag" ? "all" : "Hackathons & Swag";
+        render();
+      });
+      document.getElementById("chip-claimed").addEventListener("click", () => {
+        claimedOnly = !claimedOnly;
+        render();
+      });
+      document.getElementById("reset-btn").addEventListener("click", () => { resetFilters(); render(); });
+      document.getElementById("copy-link-btn").addEventListener("click", async () => {
+        const btn = document.getElementById("copy-link-btn");
+        await navigator.clipboard.writeText(window.location.href);
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Share Link"; }, 1800);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

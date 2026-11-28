@@ -1,0 +1,1 @@
+# FreeDev-Drops uses Python's standard library only — zero external packages required.

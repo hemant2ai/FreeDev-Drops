@@ -1,0 +1,48 @@
+name: Submit a Free Developer Drop
+description: Suggest a verified free tier, cloud credit, student perk, or official developer giveaway.
+title: "[Drop]: <Provider - Title>"
+labels: ["drop-submission"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Perk / Program Title
+      placeholder: e.g. Cloudflare Workers Free Tier
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Official Provider
+      placeholder: e.g. Cloudflare, Google, GitHub
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - AI & LLMs
+        - Cloud & Hosting
+        - Student Perks
+        - Startup Credits
+        - Open Source Perks
+        - DevTools & CI
+        - Hackathons & Swag
+        - Learning & Certs
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Estimated Value
+      placeholder: e.g. $100 Credits, Free API Tier
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official URL (https://...)
+      placeholder: https://...
+    validations:
+      required: true
