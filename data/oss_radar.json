@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T10:41:28.589180+00:00",
+  "generated_at": "2026-11-28T19:50:41.792306+00:00",
   "total": 13,
   "items": [
     {
       "full_name": "Panniantong/Agent-Reach",
       "category": "Free APIs",
-      "stars": 115482,
+      "stars": 115626,
       "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
       "url": "https://github.com/Panniantong/Agent-Reach",
       "updated_at": "2026-11-24"
@@ -29,7 +29,7 @@
     {
       "full_name": "AgnesAI-Labs/AgnesAI-Models",
       "category": "Free APIs",
-      "stars": 5322,
+      "stars": 5323,
       "description": "Official Agnes AI gateway and model catalog for OpenAI-compatible text, image, video, and agent workflows.",
       "url": "https://github.com/AgnesAI-Labs/AgnesAI-Models",
       "updated_at": "2026-08-18"
@@ -37,7 +37,7 @@
     {
       "full_name": "meetDeveloper/freeDictionaryAPI",
       "category": "Free APIs",
-      "stars": 3634,
+      "stars": 3635,
       "description": "There was no free Dictionary API on the web when I wanted one for my friend, so I created one.",
       "url": "https://github.com/meetDeveloper/freeDictionaryAPI",
       "updated_at": "2023-11-27"
@@ -45,7 +45,7 @@
     {
       "full_name": "intentfreedomain/FreeDomain",
       "category": "Free Dev Tools",
-      "stars": 2894,
+      "stars": 2899,
       "description": "A Free Domain For Everyone.",
       "url": "https://github.com/intentfreedomain/FreeDomain",
       "updated_at": "2026-11-12"
@@ -61,7 +61,7 @@
     {
       "full_name": "wdhdev/free-for-life",
       "category": "Free Dev Tools",
-      "stars": 1810,
+      "stars": 1808,
       "description": "A huge list of great stuff you can get for free!",
       "url": "https://github.com/wdhdev/free-for-life",
       "updated_at": "2026-11-04"
@@ -77,7 +77,7 @@
     {
       "full_name": "hanzohanzhe/Grandet",
       "category": "Free APIs",
-      "stars": 1580,
+      "stars": 1586,
       "description": "Find the cheapest API for any model and connect it from your AI agent: Grandet Skill and an anonymous MCP server, backed by listed prices from 1,800+ official, inference and relay ",
       "url": "https://github.com/hanzohanzhe/Grandet",
       "updated_at": "2026-11-07"
@@ -85,7 +85,7 @@
     {
       "full_name": "panxunying/ai-coding-welfare",
       "category": "Free APIs",
-      "stars": 1426,
+      "stars": 1428,
       "description": "AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的中转站与公益站合集，含额度、模型、价格自动更新与一键配置脚本",
       "url": "https://github.com/panxunying/ai-coding-welfare",
       "updated_at": "2026-11-28"
@@ -93,7 +93,7 @@
     {
       "full_name": "nejib1/Free-LLM",
       "category": "Free APIs",
-      "stars": 1161,
+      "stars": 1164,
       "description": "79 free LLM API providers & 460+ free models (limits, no-card options) + Free-LLM Router: all of them behind one OpenAI/Anthropic-compatible endpoint with instant failover. Run Cla",
       "url": "https://github.com/nejib1/Free-LLM",
       "updated_at": "2026-11-28"
