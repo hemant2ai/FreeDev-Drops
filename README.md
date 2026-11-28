@@ -1,13 +1,22 @@
 # 🎁 FreeDev-Drops — Verified Free Cloud Credits, AI APIs & Student Perks
 
 [![CI Validation & Tests](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/ci.yml/badge.svg)](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/ci.yml)
-[![Daily Status Check](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/daily-check.yml/badge.svg)](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/daily-check.yml)
+[![Auto-Sync & Link Check](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/daily-check.yml/badge.svg)](https://github.com/hemant2ai/FreeDev-Drops/actions/workflows/daily-check.yml)
 
-**A clean, scam-free, centralized directory of legitimate developer giveaways — free AI APIs, GPUs, cloud credits, student packs, domains, open-source perks, hackathons, and paid mentorship programs.**
+**A clean, scam-free, auto-updated directory of legitimate developer giveaways — free AI APIs, GPUs, cloud credits, student packs, `$0` starter stacks, open-source perks, and paid mentorship programs.**
 
 - **Interactive Web Portal (GitHub Pages):** [`https://hemant2ai.github.io/FreeDev-Drops/`](https://hemant2ai.github.io/FreeDev-Drops/)
+- **RSS Alerts Feed:** [`feed.xml`](feed.xml)
 - **Master Dataset:** [`drops.csv`](drops.csv) & [`data/drops.json`](data/drops.json)
-- **Suggest a Verified Perk:** [Submit a Drop](https://github.com/hemant2ai/FreeDev-Drops/issues/new/choose)
+- **Suggest a New Offer:** Use the **💡 Suggest New Offer** box on the portal or [Submit on GitHub](https://github.com/hemant2ai/FreeDev-Drops/issues/new/choose)
+
+---
+
+## ✨ Automated & Community Features
+
+- **6-Hour Auto-Sync & Link Audit:** [daily-check.yml](.github/workflows/daily-check.yml) runs every 6 hours to expire dated promos, verify official `https://` links (`--check-links`), sync trending open-source freebies (`--sync` -> `data/oss_radar.json`), and regenerate `feed.xml` + this README.
+- **In-Portal Suggestion Box + Auto-Publish Bot:** Users submit new offers directly from `index.html`; labeling an issue `approved` automatically validates, deduplicates, and publishes it via [process-suggestion.yml](.github/workflows/process-suggestion.yml).
+- **🚀 $0 Starter Stacks:** Pre-built blueprints showing students and indie builders how to combine perks for a `$0/month` AI or SaaS setup.
 
 ---
 
@@ -83,8 +92,8 @@ Zero external packages required (Python standard library only):
 git clone https://github.com/hemant2ai/FreeDev-Drops.git
 cd FreeDev-Drops
 
-# 1. Validate dataset, refresh statuses, export JSON, and update README
-python updater.py
+# 1. Refresh statuses, sync OSS radar, check links, and export JSON/RSS
+python updater.py --sync
 
 # 2. Search & filter from terminal
 python filter.py --eligibility Students

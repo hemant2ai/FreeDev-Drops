@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FreeDev-Drops — Verified Free Cloud Credits, AI APIs &amp; Student Perks</title>
+  <title>FreeDev-Drops — Verified Free Cloud Credits, AI APIs, Starter Stacks &amp; Suggestion Box</title>
   <style>
     :root {
       --bg: #080d19;
@@ -78,6 +78,26 @@
     .kpi-label { color: var(--muted); font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
 
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.91rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #fff; }
+
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .chip {
       padding: 6px 12px;
@@ -107,7 +127,7 @@
       .controls input { grid-column: 1 / -1; }
     }
 
-    .controls input, .controls select {
+    .controls input, .controls select, .form-grid input, .form-grid select, .form-grid textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -115,8 +135,10 @@
       background: var(--bg);
       color: var(--text);
       font-size: 0.89rem;
+      font-family: inherit;
       outline: none;
     }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border-color: var(--accent); }
 
     .meta-bar {
       display: flex;
@@ -150,7 +172,7 @@
     tbody tr:last-child td { border-bottom: none; }
 
     .title-main { font-weight: 700; color: #fff; }
-    .sub-text { color: var(--muted); font-size: 0.8rem; margin-top: 2px; max-width: 360px; }
+    .sub-text { color: var(--muted); font-size: 0.8rem; margin-top: 2px; max-width: 380px; }
 
     .badge {
       display: inline-block;
@@ -189,6 +211,43 @@
       white-space: nowrap;
     }
     .claim-link:hover { background: #0284c7; color: #fff; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .stack-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(37, 52, 89, 0.55);
+      font-size: 0.88rem;
+    }
+    .stack-item:last-child { border-bottom: none; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #dbeafe; }
+
+    .status-msg { margin-top: 10px; font-size: 0.88rem; font-weight: 600; }
     .empty-state { text-align: center; padding: 38px 20px; color: var(--muted); }
   </style>
 </head>
@@ -198,13 +257,14 @@
       <div>
         <h1>FreeDev-Drops</h1>
         <p class="subtitle">
-          A verified, zero-spam directory of legitimate free developer giveaways — cloud credits, AI API tiers, free GPUs, student packs, hackathons, and open-source perks.
+          Verified, scam-free directory of free AI APIs, cloud credits, student packs, $0 starter stacks, and auto-synced OSS freebies.
         </p>
       </div>
       <div class="header-actions">
+        <a class="btn" href="feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed</a>
         <a class="btn" href="drops.csv" download>Download CSV</a>
         <a class="btn" href="https://github.com/hemant2ai/FreeDev-Drops" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a class="btn btn-primary" href="https://github.com/hemant2ai/FreeDev-Drops/issues/new/choose" target="_blank" rel="noopener noreferrer">+ Submit Drop</a>
+        <button type="button" class="btn btn-primary" id="open-suggest-btn">💡 Suggest an Offer</button>
       </div>
     </header>
 
@@ -218,8 +278,8 @@
         <div class="kpi-value" id="kpi-ai">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Student Perks</div>
-        <div class="kpi-value" id="kpi-students">—</div>
+        <div class="kpi-label">Auto-Synced OSS Repos</div>
+        <div class="kpi-value" id="kpi-oss">—</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">My Claimed Drops</div>
@@ -227,74 +287,187 @@
       </div>
     </section>
 
-    <div class="chips" aria-label="Quick filters">
-      <button type="button" class="chip active" id="chip-all">All Drops</button>
-      <button type="button" class="chip" id="chip-ai">🤖 Free AI &amp; GPUs</button>
-      <button type="button" class="chip" id="chip-cloud">☁️ Cloud &amp; Hosting</button>
-      <button type="button" class="chip" id="chip-students">🎓 Students</button>
-      <button type="button" class="chip" id="chip-startups">🚀 Startup Credits</button>
-      <button type="button" class="chip" id="chip-oss">💻 Open Source</button>
-      <button type="button" class="chip" id="chip-swag">🎁 Hackathons &amp; Swag</button>
-      <button type="button" class="chip" id="chip-claimed">✓ My Claimed</button>
-    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab-btn active" data-tab="drops">🎁 Verified Free Drops</button>
+      <button type="button" class="tab-btn" data-tab="stacks">🚀 $0 Starter Stacks</button>
+      <button type="button" class="tab-btn" data-tab="oss">🌐 Live OSS Radar</button>
+      <button type="button" class="tab-btn" data-tab="suggest">💡 Suggest New Offer</button>
+    </nav>
 
-    <div class="controls">
-      <input type="search" id="search" placeholder="Search perk, provider, tag (e.g. gpu, postgres, domain)..." />
-      <select id="category-filter" aria-label="Filter by category">
-        <option value="all">All Categories</option>
-      </select>
-      <select id="elig-filter" aria-label="Filter by eligibility">
-        <option value="all">All Eligibility</option>
-        <option value="Everyone">Open to Everyone</option>
-        <option value="Students">Students</option>
-        <option value="Startups">Startups</option>
-        <option value="Open Source">Open Source</option>
-      </select>
-      <select id="status-filter" aria-label="Filter by status">
-        <option value="open">Active + Seasonal</option>
-        <option value="all">All Statuses</option>
-        <option value="Active">Active Only</option>
-        <option value="Seasonal">Seasonal Only</option>
-      </select>
-      <select id="sort-by" aria-label="Sort drops">
-        <option value="category">Sort: Category</option>
-        <option value="title">Sort: Title A–Z</option>
-      </select>
-    </div>
-
-    <div class="meta-bar">
-      <span id="result-count">Loading verified developer drops...</span>
-      <div>
-        <span id="last-updated" style="margin-right: 10px;"></span>
-        <button type="button" class="btn btn-sm" id="copy-link-btn">Copy Share Link</button>
-        <button type="button" class="btn btn-sm" id="reset-btn">Reset</button>
+    <section id="drops-panel">
+      <div class="chips" aria-label="Quick filters">
+        <button type="button" class="chip active" id="chip-all">All Drops</button>
+        <button type="button" class="chip" id="chip-ai">🤖 Free AI &amp; GPUs</button>
+        <button type="button" class="chip" id="chip-cloud">☁️ Cloud &amp; Hosting</button>
+        <button type="button" class="chip" id="chip-students">🎓 Students</button>
+        <button type="button" class="chip" id="chip-startups">🚀 Startup Credits</button>
+        <button type="button" class="chip" id="chip-oss">💻 Open Source</button>
+        <button type="button" class="chip" id="chip-swag">🎁 Hackathons &amp; Swag</button>
+        <button type="button" class="chip" id="chip-claimed">✓ My Claimed</button>
       </div>
-    </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Drop / Perk</th>
-            <th>Category</th>
-            <th>Value</th>
-            <th>Eligibility</th>
-            <th>Status</th>
-            <th>Tracker</th>
-            <th>Official Link</th>
-          </tr>
-        </thead>
-        <tbody id="drops-body"></tbody>
-      </table>
-      <div id="empty-state" class="empty-state" hidden>
-        No perks matched your filters. Click "Reset" to browse all verified drops.
+      <div class="controls">
+        <input type="search" id="search" placeholder="Search perk, provider, tag (e.g. gpu, postgres, domain)..." />
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="elig-filter" aria-label="Filter by eligibility">
+          <option value="all">All Eligibility</option>
+          <option value="Everyone">Open to Everyone</option>
+          <option value="Students">Students</option>
+          <option value="Startups">Startups</option>
+          <option value="Open Source">Open Source</option>
+        </select>
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="open">Active + Seasonal</option>
+          <option value="all">All Statuses</option>
+          <option value="Active">Active Only</option>
+          <option value="Seasonal">Seasonal Only</option>
+        </select>
+        <select id="sort-by" aria-label="Sort drops">
+          <option value="category">Sort: Category</option>
+          <option value="title">Sort: Title A–Z</option>
+        </select>
       </div>
-    </div>
+
+      <div class="meta-bar">
+        <span id="result-count">Loading verified developer drops...</span>
+        <div>
+          <span id="last-updated" style="margin-right: 10px;"></span>
+          <button type="button" class="btn btn-sm" id="copy-link-btn">Copy Share Link</button>
+          <button type="button" class="btn btn-sm" id="reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Drop / Perk</th>
+              <th>Category</th>
+              <th>Value</th>
+              <th>Eligibility</th>
+              <th>Status</th>
+              <th>Tracker</th>
+              <th>Official Link</th>
+            </tr>
+          </thead>
+          <tbody id="drops-body"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" hidden>
+          No perks matched your filters. Click "Reset" to browse all verified drops.
+        </div>
+      </div>
+    </section>
+
+    <section id="stacks-panel" hidden>
+      <p class="subtitle">Don't know where to start? Combine these verified free drops into a complete <strong>$0/month developer setup</strong>.</p>
+      <div id="stacks-grid" class="cards-grid"></div>
+    </section>
+
+    <section id="oss-panel" hidden>
+      <p class="subtitle">Auto-synced every 6 hours from GitHub (`free-api` &amp; `free-for-dev` topics) so you never miss trending open-source free resources.</p>
+      <div class="table-wrap" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Topic</th>
+              <th>Stars</th>
+              <th>Last Pushed</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody id="oss-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="suggest-panel" hidden>
+      <div class="card">
+        <h2 style="margin: 0 0 6px; font-size: 1.2rem;">💡 Suggest a New Free Developer Offer</h2>
+        <p class="subtitle">
+          Know a legitimate free API tier, cloud credit, student pack, or official giveaway? Fill this out — approved suggestions auto-publish to `drops.csv` and this portal!
+        </p>
+        <div class="form-grid">
+          <div>
+            <label for="s-title">Offer / Program Title *</label>
+            <input type="text" id="s-title" placeholder="e.g. Cloudflare R2 Free Storage" />
+          </div>
+          <div>
+            <label for="s-provider">Official Provider *</label>
+            <input type="text" id="s-provider" placeholder="e.g. Cloudflare" />
+          </div>
+          <div>
+            <label for="s-category">Category</label>
+            <select id="s-category">
+              <option>AI &amp; LLMs</option>
+              <option>Cloud &amp; Hosting</option>
+              <option>Student Perks</option>
+              <option>Startup Credits</option>
+              <option>Open Source Perks</option>
+              <option>DevTools &amp; CI</option>
+              <option>Hackathons &amp; Swag</option>
+              <option>Learning &amp; Certs</option>
+            </select>
+          </div>
+          <div>
+            <label for="s-value">Estimated Value *</label>
+            <input type="text" id="s-value" placeholder="e.g. 10 GB Free Monthly / $100 Credits" />
+          </div>
+          <div>
+            <label for="s-elig">Eligibility</label>
+            <select id="s-elig">
+              <option>Everyone</option>
+              <option>Students</option>
+              <option>Startups</option>
+              <option>Open Source</option>
+            </select>
+          </div>
+          <div>
+            <label for="s-expiry">Expiry (Ongoing, Seasonal, or YYYY-MM-DD)</label>
+            <input type="text" id="s-expiry" value="Ongoing" />
+          </div>
+          <div class="full">
+            <label for="s-url">Official HTTPS URL *</label>
+            <input type="url" id="s-url" placeholder="https://..." />
+          </div>
+          <div class="full">
+            <label for="s-notes">Short Note (what do developers get for free?)</label>
+            <textarea id="s-notes" rows="2" placeholder="One-sentence summary of the free offer..."></textarea>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+          <button type="button" class="btn btn-primary" id="submit-gh-btn">Submit Suggestion on GitHub →</button>
+          <button type="button" class="btn" id="copy-csv-btn">Copy CSV Row (for PR)</button>
+        </div>
+        <div id="suggest-status" class="status-msg"></div>
+      </div>
+    </section>
   </div>
 
   <script>
     const CLAIMED_KEY = "freedev_drops_claimed_v1";
+    const STARTER_STACKS = [
+      {
+        name: "🎓 Zero-Rupee Student Stack",
+        desc: "Everything a student needs to code, host a portfolio, and get a free domain.",
+        items: ["GitHub Student Developer Pack", "GitHub Copilot Free Tier & Student Pro", "JetBrains Free Educational Licenses", "Namecheap Free Domain (GitHub Pack)", "DigitalOcean GitHub Student Offer"]
+      },
+      {
+        name: "🤖 Build & Ship an AI App ($0/mo)",
+        desc: "Free LLM inference, GPUs, serverless Postgres, and hosting for AI prototypes.",
+        items: ["Google AI Studio (Gemini API Free Tier)", "GroqCloud Free Developer Tier", "Hugging Face Free Spaces & Models", "Neon Serverless Postgres Free Tier", "Cloudflare Workers & Pages Free Tier"]
+      },
+      {
+        name: "🚀 Full-Stack SaaS MVP Stack",
+        desc: "Launch a real production web app with Auth, DB, error monitoring, and CI.",
+        items: ["Vercel Hobby Free Tier", "Supabase Free Plan", "Sentry Developer & Open Source Plan", "GitHub Actions Free Minutes", "Tailscale Personal Free Plan"]
+      }
+    ];
+
     let allDrops = [];
+    let ossRepos = [];
     let claimed = loadClaimed();
     let claimedOnly = false;
 
@@ -313,6 +486,14 @@
       document.getElementById("kpi-claimed").textContent = String(claimed.size);
     }
 
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("drops-panel").hidden = tab !== "drops";
+      document.getElementById("stacks-panel").hidden = tab !== "stacks";
+      document.getElementById("oss-panel").hidden = tab !== "oss";
+      document.getElementById("suggest-panel").hidden = tab !== "suggest";
+    }
+
     async function loadData() {
       const resp = await fetch("data/drops.json", { cache: "no-store" });
       const payload = await resp.json();
@@ -320,6 +501,13 @@
       if (payload.as_of_date) {
         document.getElementById("last-updated").textContent = `Last verified: ${payload.as_of_date}`;
       }
+      try {
+        const ossResp = await fetch("data/oss_radar.json", { cache: "no-store" });
+        if (ossResp.ok) {
+          const ossPayload = await ossResp.json();
+          ossRepos = ossPayload.items || [];
+        }
+      } catch (_) {}
     }
 
     function populateControls() {
@@ -334,13 +522,15 @@
 
       document.getElementById("kpi-total").textContent = String(allDrops.length);
       document.getElementById("kpi-ai").textContent = String(allDrops.filter(d => d["Category"] === "AI & LLMs").length);
-      document.getElementById("kpi-students").textContent = String(allDrops.filter(d => (d["Eligibility"] || "").toLowerCase().includes("student")).length);
+      document.getElementById("kpi-oss").textContent = String(ossRepos.length);
       document.getElementById("kpi-claimed").textContent = String(claimed.size);
     }
 
     function applyQueryParams() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("claimed") === "1") claimedOnly = true;
+      const tab = params.get("tab");
+      if (["stacks", "oss", "suggest"].includes(tab)) switchTab(tab);
       const map = { q: "search", category: "category-filter", eligibility: "elig-filter", status: "status-filter", sort: "sort-by" };
       for (const [k, id] of Object.entries(map)) {
         const val = params.get(k);
@@ -481,6 +671,126 @@
       }
     }
 
+    function renderStacks() {
+      const byTitle = {};
+      allDrops.forEach(d => { byTitle[d["Title"]] = d; });
+      const grid = document.getElementById("stacks-grid");
+      grid.innerHTML = "";
+
+      for (const st of STARTER_STACKS) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const h = document.createElement("h3");
+        h.style.margin = "0 0 6px";
+        h.textContent = st.name;
+        const p = document.createElement("p");
+        p.className = "sub-text";
+        p.style.marginBottom = "12px";
+        p.textContent = st.desc;
+        card.append(h, p);
+
+        st.items.forEach(title => {
+          const drop = byTitle[title];
+          if (!drop) return;
+          const row = document.createElement("div");
+          row.className = "stack-item";
+          const left = document.createElement("div");
+          const nm = document.createElement("strong");
+          nm.textContent = drop["Title"];
+          const val = document.createElement("div");
+          val.className = "sub-text";
+          val.textContent = drop["Estimated Value"];
+          left.append(nm, val);
+
+          const a = document.createElement("a");
+          a.className = "claim-link";
+          a.href = drop["Official URL"];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "Open ↗";
+          row.append(left, a);
+          card.appendChild(row);
+        });
+        grid.appendChild(card);
+      }
+    }
+
+    function renderOss() {
+      const tbody = document.getElementById("oss-body");
+      tbody.innerHTML = "";
+      for (const r of ossRepos) {
+        const tr = document.createElement("tr");
+        const tdRepo = document.createElement("td");
+        const nm = document.createElement("div");
+        nm.className = "title-main";
+        nm.textContent = r.full_name;
+        const desc = document.createElement("div");
+        desc.className = "sub-text";
+        desc.textContent = r.description;
+        tdRepo.append(nm, desc);
+
+        const tdCat = document.createElement("td");
+        const cb = document.createElement("span");
+        cb.className = "badge badge-cat";
+        cb.textContent = r.category;
+        tdCat.appendChild(cb);
+
+        const tdStars = document.createElement("td");
+        tdStars.textContent = `★ ${Number(r.stars || 0).toLocaleString()}`;
+
+        const tdDate = document.createElement("td");
+        tdDate.textContent = r.updated_at || "—";
+
+        const tdLink = document.createElement("td");
+        const a = document.createElement("a");
+        a.className = "claim-link";
+        a.href = r.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "GitHub ↗";
+        tdLink.appendChild(a);
+
+        tr.append(tdRepo, tdCat, tdStars, tdDate, tdLink);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function readSuggestionForm() {
+      const title = document.getElementById("s-title").value.trim();
+      const provider = document.getElementById("s-provider").value.trim();
+      const category = document.getElementById("s-category").value;
+      const value = document.getElementById("s-value").value.trim();
+      const eligibility = document.getElementById("s-elig").value;
+      const expiry = document.getElementById("s-expiry").value.trim() || "Ongoing";
+      const url = document.getElementById("s-url").value.trim();
+      const notes = document.getElementById("s-notes").value.trim() || "Community-suggested verified offer.";
+      const statusEl = document.getElementById("suggest-status");
+
+      if (!title || !provider || !value || !url) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Please fill in Title, Provider, Estimated Value, and Official HTTPS URL.";
+        return null;
+      }
+      if (!/^https:\/\/.+/i.test(url)) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Official URL must start with https://";
+        return null;
+      }
+      const normUrl = url.replace(/\/+$/, "").toLowerCase();
+      const dup = allDrops.find(d => (d["Official URL"] || "").replace(/\/+$/, "").toLowerCase() === normUrl || d["Title"].toLowerCase() === title.toLowerCase());
+      if (dup) {
+        statusEl.style.color = "#fbbf24";
+        statusEl.textContent = `Already listed: "${dup["Title"]}".`;
+        return null;
+      }
+      return { title, provider, category, value, eligibility, expiry, url, notes };
+    }
+
+    function csvEscape(v) {
+      const s = String(v || "");
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
     function resetFilters() {
       document.getElementById("search").value = "";
       document.getElementById("category-filter").value = "all";
@@ -495,6 +805,11 @@
       populateControls();
       applyQueryParams();
       render();
+      renderStacks();
+      renderOss();
+
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      document.getElementById("open-suggest-btn").addEventListener("click", () => switchTab("suggest"));
 
       ["search", "category-filter", "elig-filter", "status-filter", "sort-by"].forEach(id => {
         document.getElementById(id).addEventListener("input", render);
@@ -542,6 +857,41 @@
         await navigator.clipboard.writeText(window.location.href);
         btn.textContent = "Copied!";
         setTimeout(() => { btn.textContent = "Copy Share Link"; }, 1800);
+      });
+
+      document.getElementById("submit-gh-btn").addEventListener("click", () => {
+        const form = readSuggestionForm();
+        if (!form) return;
+        const params = new URLSearchParams({
+          template: "submit_drop.yml",
+          title: `[Drop]: ${form.provider} - ${form.title}`,
+          "title": form.title,
+          provider: form.provider,
+          category: form.category,
+          value: form.value,
+          eligibility: form.eligibility,
+          expiry: form.expiry,
+          url: form.url,
+          notes: form.notes
+        });
+        window.open(`https://github.com/hemant2ai/FreeDev-Drops/issues/new?${params.toString()}`, "_blank", "noopener,noreferrer");
+        const st = document.getElementById("suggest-status");
+        st.style.color = "#4ade80";
+        st.textContent = "Opened pre-filled GitHub submission form! Click 'Submit new issue' there to send it for review.";
+      });
+
+      document.getElementById("copy-csv-btn").addEventListener("click", async () => {
+        const form = readSuggestionForm();
+        if (!form) return;
+        const row = [
+          form.title, form.provider, form.category, form.value,
+          form.eligibility, "Global", form.expiry, "Active",
+          form.url, "community;verified", form.notes
+        ].map(csvEscape).join(",");
+        await navigator.clipboard.writeText(row);
+        const st = document.getElementById("suggest-status");
+        st.style.color = "#4ade80";
+        st.textContent = "CSV row copied to clipboard! Paste it at the bottom of drops.csv in a Pull Request.";
       });
     }
 

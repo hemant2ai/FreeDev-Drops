@@ -1,9 +1,10 @@
-"""Validate drops.csv, compute statuses, export data/drops.json, and update README.md."""
+"""Validate drops.csv, compute statuses, sync OSS radar, export JSON & RSS, and update README.md."""
 
 from __future__ import annotations
 
 import argparse
 import csv
+import html
 import json
 import re
 import urllib.error
@@ -12,9 +13,13 @@ from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from sync_drops import sync_oss_radar, write_oss_radar
+
 ROOT = Path(__file__).resolve().parent
 CSV_PATH = ROOT / "drops.csv"
 JSON_PATH = ROOT / "data" / "drops.json"
+OSS_JSON_PATH = ROOT / "data" / "oss_radar.json"
+FEED_PATH = ROOT / "feed.xml"
 README_PATH = ROOT / "README.md"
 
 FIELDNAMES = [
@@ -70,7 +75,7 @@ def write_drops(rows: list[dict[str, str]], csv_path: Path = CSV_PATH) -> None:
 
 
 def check_url_alive(url: str, timeout: int = 8) -> tuple[bool, str]:
-    """Return ``(ok, detail)``. Treats 403/429 bot shields as reachable (warn-only)."""
+    """Return ``(ok, detail)``. Treats 403/405/429 bot shields as reachable."""
     req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "FreeDev-Drops-Checker/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -81,6 +86,39 @@ def check_url_alive(url: str, timeout: int = 8) -> tuple[bool, str]:
         return False, f"HTTP {exc.code}"
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         return False, str(exc)
+
+
+def write_rss_feed(rows: list[dict[str, str]], feed_path: Path = FEED_PATH) -> None:
+    """Write an RSS 2.0 feed of active verified drops for bots & RSS readers."""
+    pub_date = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    items_xml: list[str] = []
+    for r in rows[:30]:
+        if r.get("Status") == "Expired":
+            continue
+        title = html.escape(f"{r['Title']} ({r['Provider']}) — {r['Estimated Value']}")
+        link = html.escape(r["Official URL"])
+        desc = html.escape(f"[{r['Category']} | {r['Eligibility']}] {r['Notes']}")
+        items_xml.append(
+            f"  <item>\n"
+            f"    <title>{title}</title>\n"
+            f"    <link>{link}</link>\n"
+            f"    <guid isPermaLink=\"true\">{link}</guid>\n"
+            f"    <description>{desc}</description>\n"
+            f"    <pubDate>{pub_date}</pubDate>\n"
+            f"  </item>"
+        )
+
+    rss = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "<channel>\n"
+        "  <title>FreeDev-Drops — Verified Free Developer Perks</title>\n"
+        "  <link>https://hemant2ai.github.io/FreeDev-Drops/</link>\n"
+        "  <description>Verified free AI APIs, cloud credits, student packs, and developer giveaways.</description>\n"
+        + "\n".join(items_xml)
+        + "\n</channel>\n</rss>\n"
+    )
+    feed_path.write_text(rss, encoding="utf-8")
 
 
 def _replace_block(text: str, start: str, end: str, body: str) -> str:
@@ -130,12 +168,16 @@ def run_update(
     *,
     csv_path: Path = CSV_PATH,
     json_path: Path = JSON_PATH,
+    oss_json_path: Path = OSS_JSON_PATH,
+    feed_path: Path = FEED_PATH,
     readme_path: Path = README_PATH,
     check_links: bool = False,
+    sync_oss: bool = False,
     today: date | None = None,
 ) -> dict[str, object]:
     rows = load_drops(csv_path)
     broken_links: list[str] = []
+    warnings: list[str] = []
 
     for r in rows:
         r["Status"] = compute_status(r.get("Expiry", ""), today=today)
@@ -144,6 +186,14 @@ def run_update(
             if not ok:
                 broken_links.append(f"{r['Title']} ({r['Official URL']}): {detail}")
 
+    oss_count = 0
+    if sync_oss:
+        oss_items, oss_warnings = sync_oss_radar()
+        warnings.extend(oss_warnings)
+        if oss_items:
+            write_oss_radar(oss_json_path, oss_items)
+            oss_count = len(oss_items)
+
     write_drops(rows, csv_path)
     json_path.parent.mkdir(parents=True, exist_ok=True)
     ref = today or datetime.now(timezone.utc).date()
@@ -151,25 +201,32 @@ def run_update(
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "as_of_date": ref.isoformat(),
         "total": len(rows),
+        "broken_links": broken_links,
         "drops": rows,
     }
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_rss_feed(rows, feed_path)
     update_readme(rows, readme_path)
 
     return {
         "total": len(rows),
+        "oss_count": oss_count,
         "by_status": dict(Counter(r["Status"] for r in rows)),
         "broken_links": broken_links,
+        "warnings": warnings,
     }
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Update FreeDev-Drops statuses, JSON, and README.")
+    parser = argparse.ArgumentParser(description="Update FreeDev-Drops statuses, OSS radar, JSON, RSS, and README.")
     parser.add_argument("--check-links", action="store_true", help="Verify official URLs via HTTP HEAD.")
+    parser.add_argument("--sync", action="store_true", help="Sync trending free-api / free-for-dev GitHub repos.")
     args = parser.parse_args(argv)
 
-    summary = run_update(check_links=args.check_links)
-    print(f"Verified {summary['total']} developer drop(s): {summary['by_status']}")
+    summary = run_update(check_links=args.check_links, sync_oss=args.sync)
+    print(f"Verified {summary['total']} developer drop(s): {summary['by_status']} (OSS radar: {summary['oss_count']})")
+    for w in summary["warnings"]:  # type: ignore[attr-defined]
+        print(f"Warning: {w}")
     for bad in summary["broken_links"]:  # type: ignore[attr-defined]
         print(f"Broken link: {bad}")
     return 0

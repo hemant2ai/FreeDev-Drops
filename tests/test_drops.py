@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import csv
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
 
 from filter import filter_drops
+from process_suggestion import append_drop_if_new, build_drop_from_issue
 from stats import compute_stats
-from updater import CSV_PATH, FIELDNAMES, compute_status
+from sync_drops import sync_oss_radar
+from updater import CSV_PATH, FIELDNAMES, compute_status, write_rss_feed
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,6 +51,48 @@ class TestFreeDevDrops(unittest.TestCase):
 
         summary = compute_stats(CSV_PATH)
         self.assertEqual(summary["total"], len(rows))
+
+    def test_process_suggestion_issue_and_dedupe(self) -> None:
+        issue_body = (
+            "### Perk / Program Title\n\nCloudflare R2 Free Tier\n\n"
+            "### Official Provider\n\nCloudflare\n\n"
+            "### Category\n\nCloud & Hosting\n\n"
+            "### Estimated Value\n\n10 GB Free Monthly\n\n"
+            "### Eligibility\n\nEveryone\n\n"
+            "### Expiry (Ongoing, Seasonal, or YYYY-MM-DD)\n\nOngoing\n\n"
+            "### Official URL (https://...)\n\nhttps://www.cloudflare.com/developer-platform/r2/\n\n"
+            "### Notes (Why it is useful)\n\nZero-egress object storage free tier.\n"
+        )
+        drop = build_drop_from_issue(issue_body)
+        self.assertEqual(drop["Title"], "Cloudflare R2 Free Tier")
+        self.assertEqual(drop["Status"], "Active")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path = Path(tmp) / "drops.csv"
+            csv_path.write_text(",".join(FIELDNAMES) + "\n", encoding="utf-8")
+            self.assertTrue(append_drop_if_new(drop, csv_path=csv_path))
+            self.assertFalse(append_drop_if_new(drop, csv_path=csv_path))
+
+            rss_path = Path(tmp) / "feed.xml"
+            write_rss_feed([drop], feed_path=rss_path)
+            self.assertIn("Cloudflare R2 Free Tier", rss_path.read_text(encoding="utf-8"))
+
+    def test_sync_oss_radar_mocked(self) -> None:
+        items, warnings = sync_oss_radar(
+            fetch_fn=lambda _: {
+                "items": [
+                    {
+                        "full_name": "ripienaar/free-for-dev",
+                        "stargazers_count": 90000,
+                        "description": "Free SaaS list for developers",
+                        "html_url": "https://github.com/ripienaar/free-for-dev",
+                        "pushed_at": "2026-11-20T00:00:00Z",
+                    }
+                ]
+            }
+        )
+        self.assertEqual(warnings, [])
+        self.assertEqual(len(items), 1)
 
 
 if __name__ == "__main__":

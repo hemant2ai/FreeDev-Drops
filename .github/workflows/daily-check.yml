@@ -1,15 +1,22 @@
-name: Daily Status Check
+name: Auto-Sync & Link Check
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    # Auto-update every 6 hours
+    - cron: "0 */6 * * *"
   workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "drops.csv"
+      - "sync_drops.py"
+      - "updater.py"
 
 permissions:
   contents: write
 
 jobs:
-  check:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,16 +27,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh statuses, JSON & README
-        run: python updater.py
+      - name: Sync OSS radar, check official links, export JSON/RSS & README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python updater.py --sync --check-links
 
       - name: Commit and push updates if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add drops.csv data/drops.json README.md
+          git add drops.csv data/drops.json data/oss_radar.json feed.xml README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: daily FreeDev-Drops status refresh"
+            git commit -m "chore: auto-sync FreeDev-Drops, OSS radar & link audit"
             git push
           else
             echo "No changes to commit."

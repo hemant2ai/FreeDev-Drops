@@ -1,0 +1,57 @@
+name: Process Approved Offer Suggestion
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  accept-drop:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Parse approved suggestion and add to drops.csv
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python process_suggestion.py
+          python updater.py
+          python -m unittest discover -s tests -v
+
+      - name: Commit & push approved drop
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add drops.csv data/drops.json feed.xml README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: add community-suggested drop from issue #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Comment & close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Added to `drops.csv` and published to the live FreeDev-Drops portal!"
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });

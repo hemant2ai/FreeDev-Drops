@@ -39,6 +39,24 @@ body:
       placeholder: e.g. $100 Credits, Free API Tier
     validations:
       required: true
+  - type: dropdown
+    id: eligibility
+    attributes:
+      label: Eligibility
+      options:
+        - Everyone
+        - Students
+        - Startups
+        - Open Source
+    validations:
+      required: true
+  - type: input
+    id: expiry
+    attributes:
+      label: Expiry (Ongoing, Seasonal, or YYYY-MM-DD)
+      value: Ongoing
+    validations:
+      required: true
   - type: input
     id: url
     attributes:
@@ -46,3 +64,10 @@ body:
       placeholder: https://...
     validations:
       required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (Why it is useful)
+      placeholder: Short 1-sentence description of what developers get for free.
+    validations:
+      required: false
