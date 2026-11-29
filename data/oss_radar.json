@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T19:50:41.792306+00:00",
+  "generated_at": "2026-11-29T06:54:38.625284+00:00",
   "total": 13,
   "items": [
     {
       "full_name": "Panniantong/Agent-Reach",
       "category": "Free APIs",
-      "stars": 115626,
+      "stars": 115729,
       "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
       "url": "https://github.com/Panniantong/Agent-Reach",
       "updated_at": "2026-11-24"
@@ -13,7 +13,7 @@
     {
       "full_name": "public-api-lists/public-api-lists",
       "category": "Free APIs",
-      "stars": 16483,
+      "stars": 16487,
       "description": "A curated list of free public APIs — searchable, community-maintained, with a free JSON API.",
       "url": "https://github.com/public-api-lists/public-api-lists",
       "updated_at": "2026-09-14"
@@ -21,10 +21,10 @@
     {
       "full_name": "is-a-dev/register",
       "category": "Free Dev Tools",
-      "stars": 11924,
+      "stars": 11934,
       "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
       "url": "https://github.com/is-a-dev/register",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-29"
     },
     {
       "full_name": "AgnesAI-Labs/AgnesAI-Models",
@@ -37,7 +37,7 @@
     {
       "full_name": "meetDeveloper/freeDictionaryAPI",
       "category": "Free APIs",
-      "stars": 3635,
+      "stars": 3634,
       "description": "There was no free Dictionary API on the web when I wanted one for my friend, so I created one.",
       "url": "https://github.com/meetDeveloper/freeDictionaryAPI",
       "updated_at": "2023-11-27"
@@ -45,7 +45,7 @@
     {
       "full_name": "intentfreedomain/FreeDomain",
       "category": "Free Dev Tools",
-      "stars": 2899,
+      "stars": 2906,
       "description": "A Free Domain For Everyone.",
       "url": "https://github.com/intentfreedomain/FreeDomain",
       "updated_at": "2026-11-12"
@@ -53,7 +53,7 @@
     {
       "full_name": "open-domains/register",
       "category": "Free Dev Tools",
-      "stars": 2610,
+      "stars": 2611,
       "description": "Free subdomains for personal sites, open-source projects, and more.",
       "url": "https://github.com/open-domains/register",
       "updated_at": "2026-07-31"
@@ -61,7 +61,7 @@
     {
       "full_name": "wdhdev/free-for-life",
       "category": "Free Dev Tools",
-      "stars": 1808,
+      "stars": 1811,
       "description": "A huge list of great stuff you can get for free!",
       "url": "https://github.com/wdhdev/free-for-life",
       "updated_at": "2026-11-04"
@@ -69,7 +69,7 @@
     {
       "full_name": "xiaoY233/Chat2API",
       "category": "Free APIs",
-      "stars": 1750,
+      "stars": 1751,
       "description": "Chat2API enables zero-cost access to leading AI models by leveraging official web UIs. It supports providers such as DeepSeek, GLM, Kimi, MiniMax, Qwen, and Z.ai, and seamlessly in",
       "url": "https://github.com/xiaoY233/Chat2API",
       "updated_at": "2026-05-28"
@@ -77,7 +77,7 @@
     {
       "full_name": "hanzohanzhe/Grandet",
       "category": "Free APIs",
-      "stars": 1586,
+      "stars": 1594,
       "description": "Find the cheapest API for any model and connect it from your AI agent: Grandet Skill and an anonymous MCP server, backed by listed prices from 1,800+ official, inference and relay ",
       "url": "https://github.com/hanzohanzhe/Grandet",
       "updated_at": "2026-11-07"
@@ -85,7 +85,7 @@
     {
       "full_name": "panxunying/ai-coding-welfare",
       "category": "Free APIs",
-      "stars": 1428,
+      "stars": 1434,
       "description": "AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的中转站与公益站合集，含额度、模型、价格自动更新与一键配置脚本",
       "url": "https://github.com/panxunying/ai-coding-welfare",
       "updated_at": "2026-11-28"
@@ -93,10 +93,10 @@
     {
       "full_name": "nejib1/Free-LLM",
       "category": "Free APIs",
-      "stars": 1164,
-      "description": "79 free LLM API providers & 460+ free models (limits, no-card options) + Free-LLM Router: all of them behind one OpenAI/Anthropic-compatible endpoint with instant failover. Run Cla",
+      "stars": 1170,
+      "description": "67 free LLM API providers & 410+ free models (limits, no-card options) + Free-LLM Router: all of them behind one OpenAI/Anthropic-compatible endpoint with instant failover. Run Cla",
       "url": "https://github.com/nejib1/Free-LLM",
-      "updated_at": "2026-11-28"
+      "updated_at": "2026-11-29"
     },
     {
       "full_name": "llf007/public-apis-cn",
