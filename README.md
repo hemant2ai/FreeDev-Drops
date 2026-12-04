@@ -23,7 +23,7 @@
 ## 📊 Live Snapshot
 
 <!-- DROPS_STATS:START -->
-- **Last Verified:** 2026-12-03 (UTC)
+- **Last Verified:** 2026-12-04 (UTC)
 - **Total Verified Perks & Free Drops:** 44 (`40` active, `4` seasonal, `0` expiring soon)
 - **Student-Focused Perks:** 14
 - **Categories:** Cloud & Hosting (`11`), Student Perks (`9`), AI & LLMs (`6`), Hackathons & Swag (`5`), DevTools & CI (`4`), Startup Credits (`3`), Open Source Perks (`3`), Learning & Certs (`3`)
