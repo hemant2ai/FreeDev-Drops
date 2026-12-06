@@ -323,6 +323,7 @@
         <select id="status-filter" aria-label="Filter by status">
           <option value="open">Active + Seasonal</option>
           <option value="all">All Statuses</option>
+          <option value="Expiring Soon">Expiring Soon (≤30d)</option>
           <option value="Active">Active Only</option>
           <option value="Seasonal">Seasonal Only</option>
         </select>
@@ -649,8 +650,8 @@
 
         const tdStat = document.createElement("td");
         const sb = document.createElement("span");
-        sb.className = d["Status"] === "Seasonal" ? "badge badge-seasonal" : "badge badge-active";
-        sb.textContent = d["Status"];
+        sb.className = d["Status"] === "Expiring Soon" ? "badge badge-seasonal" : (d["Status"] === "Seasonal" ? "badge badge-seasonal" : "badge badge-active");
+        sb.textContent = d["Expiry"] && /^\d{4}-\d{2}-\d{2}$/.test(d["Expiry"]) ? `${d["Status"]} (${d["Expiry"]})` : d["Status"];
         tdStat.appendChild(sb);
 
         const tdTrack = document.createElement("td");

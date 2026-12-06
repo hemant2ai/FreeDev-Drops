@@ -58,7 +58,7 @@ def compute_status(expiry: str, today: date | None = None) -> str:
         return "Active"
     if exp_date < ref:
         return "Expired"
-    if (exp_date - ref).days <= 14:
+    if (exp_date - ref).days <= 30:
         return "Expiring Soon"
     return "Active"
 

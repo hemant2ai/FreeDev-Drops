@@ -25,9 +25,9 @@
 
 <!-- DROPS_STATS:START -->
 - **Last Verified:** 2026-12-06 (UTC)
-- **Total Verified Perks & Free Drops:** 54 (`50` active, `4` seasonal, `0` expiring soon)
-- **Student-Focused Perks:** 15
-- **Categories:** Cloud & Hosting (`14`), Student Perks (`10`), AI & LLMs (`9`), DevTools & CI (`7`), Hackathons & Swag (`5`), Startup Credits (`3`), Open Source Perks (`3`), Learning & Certs (`3`)
+- **Total Verified Perks & Free Drops:** 59 (`53` active, `5` seasonal, `1` expiring soon)
+- **Student-Focused Perks:** 18
+- **Categories:** Cloud & Hosting (`14`), Student Perks (`11`), AI & LLMs (`10`), Hackathons & Swag (`8`), DevTools & CI (`7`), Startup Credits (`3`), Open Source Perks (`3`), Learning & Certs (`3`)
 <!-- DROPS_STATS:END -->
 
 ---
@@ -91,6 +91,11 @@
 | **PostHog Free Product Analytics** | PostHog | DevTools & CI | 1M Events/Mo Free | Everyone | `No` | `Active` | [Claim](https://posthog.com/pricing) |
 | **Appwrite Cloud Free Plan** | Appwrite | Cloud & Hosting | Free BaaS + Auth + DB | Everyone | `No` | `Active` | [Claim](https://appwrite.io/pricing) |
 | **Cursor Pro for Students** | Cursor | Student Perks | Free 1-Yr Student Pro | Students | `Student ID` | `Active` | [Claim](https://cursor.com/students) |
+| **MLH Fellowship (Spring 2027)** | Major League Hacking | Hackathons & Swag | Paid Remote Fellowship | Students & Early Devs | `No` | `Expiring Soon` | [Claim](https://fellowship.mlh.io/) |
+| **Microsoft Imagine Cup (2027)** | Microsoft | Hackathons & Swag | Prizes + Azure Credits | Students | `No` | `Active` | [Claim](https://imaginecup.microsoft.com/) |
+| **GitHub Campus Experts** | GitHub Education | Student Perks | Training + Swag + Event Grants | Students | `Student ID` | `Seasonal` | [Claim](https://education.github.com/experts) |
+| **Devfolio Live Hackathons** | Devfolio | Hackathons & Swag | Bounties + Cash Prizes | Everyone | `No` | `Active` | [Claim](https://devfolio.co/hackathons) |
+| **Kaggle Active AI/ML Competitions** | Kaggle | AI & LLMs | Cash Prizes + Medals | Everyone | `No` | `Active` | [Claim](https://www.kaggle.com/competitions) |
 <!-- DROPS_TABLE:END -->
 
 ---

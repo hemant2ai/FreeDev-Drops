@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T17:37:45.361050+00:00",
+  "generated_at": "2026-12-06T17:53:39.090686+00:00",
   "as_of_date": "2026-12-06",
-  "total": 54,
+  "total": 59,
   "broken_links": [],
   "drops": [
     {
@@ -813,6 +813,81 @@
       "Official URL": "https://cursor.com/students",
       "Tags": "ai;ide;student;coding",
       "Notes": "Verified university students get free Cursor Pro access for AI coding."
+    },
+    {
+      "Title": "MLH Fellowship (Spring 2027)",
+      "Provider": "Major League Hacking",
+      "Category": "Hackathons & Swag",
+      "Estimated Value": "Paid Remote Fellowship",
+      "Eligibility": "Students & Early Devs",
+      "Card Required": "No",
+      "Region": "Global",
+      "Expiry": "2027-01-04",
+      "Status": "Expiring Soon",
+      "Last Verified": "2026-12-06",
+      "Official URL": "https://fellowship.mlh.io/",
+      "Tags": "fellowship;oss;internship;deadline",
+      "Notes": "12-week remote software engineering & open-source fellowship (Spring 2027 deadline: Jan 4, 2027)."
+    },
+    {
+      "Title": "Microsoft Imagine Cup (2027)",
+      "Provider": "Microsoft",
+      "Category": "Hackathons & Swag",
+      "Estimated Value": "Prizes + Azure Credits",
+      "Eligibility": "Students",
+      "Card Required": "No",
+      "Region": "Global",
+      "Expiry": "2027-02-28",
+      "Status": "Active",
+      "Last Verified": "2026-12-06",
+      "Official URL": "https://imaginecup.microsoft.com/",
+      "Tags": "startup;student;ai;deadline",
+      "Notes": "Global student startup & AI competition with Azure credits and mentorship (deadline: Feb 28, 2027)."
+    },
+    {
+      "Title": "GitHub Campus Experts",
+      "Provider": "GitHub Education",
+      "Category": "Student Perks",
+      "Estimated Value": "Training + Swag + Event Grants",
+      "Eligibility": "Students",
+      "Card Required": "Student ID",
+      "Region": "Global",
+      "Expiry": "Seasonal",
+      "Status": "Seasonal",
+      "Last Verified": "2026-12-06",
+      "Official URL": "https://education.github.com/experts",
+      "Tags": "student;community;github;grants",
+      "Notes": "Student leader program offering technical community training, swag, and campus event support."
+    },
+    {
+      "Title": "Devfolio Live Hackathons",
+      "Provider": "Devfolio",
+      "Category": "Hackathons & Swag",
+      "Estimated Value": "Bounties + Cash Prizes",
+      "Eligibility": "Everyone",
+      "Card Required": "No",
+      "Region": "India & Global",
+      "Expiry": "Ongoing",
+      "Status": "Active",
+      "Last Verified": "2026-12-06",
+      "Official URL": "https://devfolio.co/hackathons",
+      "Tags": "hackathons;india;bounties;no-card",
+      "Notes": "Largest directory of live Indian and global student/builder hackathons with cash bounties."
+    },
+    {
+      "Title": "Kaggle Active AI/ML Competitions",
+      "Provider": "Kaggle",
+      "Category": "AI & LLMs",
+      "Estimated Value": "Cash Prizes + Medals",
+      "Eligibility": "Everyone",
+      "Card Required": "No",
+      "Region": "Global",
+      "Expiry": "Ongoing",
+      "Status": "Active",
+      "Last Verified": "2026-12-06",
+      "Official URL": "https://www.kaggle.com/competitions",
+      "Tags": "ai;ml;prizes;no-card",
+      "Notes": "Ongoing and time-bound ML/LLM competitions with cash prize pools and free GPU/TPU."
     }
   ]
 }
