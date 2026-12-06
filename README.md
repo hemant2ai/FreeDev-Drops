@@ -14,7 +14,8 @@
 
 ## ✨ Automated & Community Features
 
-- **6-Hour Auto-Sync & Link Audit:** [daily-check.yml](.github/workflows/daily-check.yml) runs every 6 hours to expire dated promos, verify official `https://` links (`--check-links`), sync trending open-source freebies (`--sync` -> `data/oss_radar.json`), and regenerate `feed.xml` + this README.
+- **6-Hour Auto-Sync & Soft-404 Link Audit:** [daily-check.yml](.github/workflows/daily-check.yml) runs every 6 hours to expire dated promos, verify official `https://` links (`--check-links` with soft-404/expired-program detection), record `Last Verified`, sync trending open-source freebies (`--sync` -> `data/oss_radar.json`), and regenerate `feed.xml` + this README.
+- **💳 No Credit Card Filter & Badges:** Filter out offers requiring a credit card (`No`, `Yes`, `Student ID`) on the web portal (`?nocard=1`) or CLI (`python filter.py --no-card`).
 - **In-Portal Suggestion Box + Auto-Publish Bot:** Users submit new offers directly from `index.html`; labeling an issue `approved` automatically validates, deduplicates, and publishes it via [process-suggestion.yml](.github/workflows/process-suggestion.yml).
 - **🚀 $0 Starter Stacks:** Pre-built blueprints showing students and indie builders how to combine perks for a `$0/month` AI or SaaS setup.
 
@@ -106,6 +107,7 @@ cd FreeDev-Drops
 python updater.py --sync
 
 # 2. Search & filter from terminal
+python filter.py --no-card
 python filter.py --eligibility Students
 python filter.py --category "AI & LLMs"
 

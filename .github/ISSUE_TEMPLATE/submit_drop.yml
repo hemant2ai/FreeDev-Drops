@@ -50,6 +50,16 @@ body:
         - Open Source
     validations:
       required: true
+  - type: dropdown
+    id: card_required
+    attributes:
+      label: Card Required
+      options:
+        - "No"
+        - "Yes"
+        - "Student ID"
+    validations:
+      required: true
   - type: input
     id: expiry
     attributes:

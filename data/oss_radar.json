@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T17:24:23.891369+00:00",
-  "total": 14,
+  "generated_at": "2026-12-06T17:37:45.358159+00:00",
+  "total": 13,
   "items": [
     {
       "full_name": "Panniantong/Agent-Reach",
@@ -45,7 +45,7 @@
     {
       "full_name": "intentfreedomain/FreeDomain",
       "category": "Free Dev Tools",
-      "stars": 3013,
+      "stars": 3014,
       "description": "A Free Domain For Everyone.",
       "url": "https://github.com/intentfreedomain/FreeDomain",
       "updated_at": "2026-11-12"
@@ -81,14 +81,6 @@
       "description": "Find the cheapest API for any model and connect it from your AI agent: Grandet Skill and an anonymous MCP server, backed by listed prices from 1,800+ official, inference and relay ",
       "url": "https://github.com/hanzohanzhe/Grandet",
       "updated_at": "2026-11-07"
-    },
-    {
-      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
-      "category": "Free APIs",
-      "stars": 1535,
-      "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
-      "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
-      "updated_at": "2026-12-04"
     },
     {
       "full_name": "panxunying/ai-coding-welfare",
