@@ -94,6 +94,13 @@ class TestFreeDevDrops(unittest.TestCase):
         self.assertEqual(warnings, [])
         self.assertEqual(len(items), 1)
 
+    def test_no_card_filter_excludes_card_required(self) -> None:
+        with CSV_PATH.open("r", newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        no_card = filter_drops(rows, no_card=True)
+        self.assertGreater(len(no_card), 30)
+        self.assertTrue(all(r.get("Card Required") != "Yes" for r in no_card))
+
 
 if __name__ == "__main__":
     unittest.main()

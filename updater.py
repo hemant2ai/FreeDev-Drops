@@ -28,9 +28,11 @@ FIELDNAMES = [
     "Category",
     "Estimated Value",
     "Eligibility",
+    "Card Required",
     "Region",
     "Expiry",
     "Status",
+    "Last Verified",
     "Official URL",
     "Tags",
     "Notes",
@@ -74,11 +76,17 @@ def write_drops(rows: list[dict[str, str]], csv_path: Path = CSV_PATH) -> None:
             writer.writerow({k: r.get(k, "") for k in FIELDNAMES})
 
 
+_SOFT_404_RE = re.compile(r"\b(program has ended|offer has expired|no longer available|page not found|404 not found)\b", re.I)
+
+
 def check_url_alive(url: str, timeout: int = 8) -> tuple[bool, str]:
-    """Return ``(ok, detail)``. Treats 403/405/429 bot shields as reachable."""
-    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "FreeDev-Drops-Checker/1.0"})
+    """Return ``(ok, detail)``. Checks GET body for soft-404s and treats 403/405/429 bot shields as reachable."""
+    req = urllib.request.Request(url, method="GET", headers={"User-Agent": "Mozilla/5.0 FreeDev-Drops-Checker/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
+            snippet = resp.read(8192).decode("utf-8", errors="replace")
+            if _SOFT_404_RE.search(snippet):
+                return False, "Soft-404 / Expired Program text detected"
             return True, str(resp.status)
     except urllib.error.HTTPError as exc:
         if exc.code in {403, 405, 429}:
@@ -147,15 +155,15 @@ def update_readme(rows: list[dict[str, str]], readme_path: Path = README_PATH) -
     )
 
     lines = [
-        "| Title | Provider | Category | Estimated Value | Eligibility | Status | Claim |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Title | Provider | Category | Estimated Value | Eligibility | Card Required | Status | Claim |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in rows:
         if r["Status"] == "Expired":
             continue
         lines.append(
             f"| **{_esc(r['Title'])}** | {_esc(r['Provider'])} | {_esc(r['Category'])} | "
-            f"{_esc(r['Estimated Value'])} | {_esc(r['Eligibility'])} | `{r['Status']}` | [Claim]({r['Official URL']}) |"
+            f"{_esc(r['Estimated Value'])} | {_esc(r['Eligibility'])} | `{_esc(r.get('Card Required') or 'No')}` | `{r['Status']}` | [Claim]({r['Official URL']}) |"
         )
 
     content = readme_path.read_text(encoding="utf-8")
@@ -179,11 +187,16 @@ def run_update(
     broken_links: list[str] = []
     warnings: list[str] = []
 
+    today_iso = (today or datetime.now(timezone.utc).date()).isoformat()
     for r in rows:
         r["Status"] = compute_status(r.get("Expiry", ""), today=today)
+        if not r.get("Card Required"):
+            r["Card Required"] = "No"
         if check_links:
             ok, detail = check_url_alive(r["Official URL"])
-            if not ok:
+            if ok:
+                r["Last Verified"] = today_iso
+            else:
                 broken_links.append(f"{r['Title']} ({r['Official URL']}): {detail}")
 
     oss_count = 0

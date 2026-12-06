@@ -304,6 +304,7 @@
         <button type="button" class="chip" id="chip-startups">🚀 Startup Credits</button>
         <button type="button" class="chip" id="chip-oss">💻 Open Source</button>
         <button type="button" class="chip" id="chip-swag">🎁 Hackathons &amp; Swag</button>
+        <button type="button" class="chip" id="chip-nocard">💳 No Credit Card</button>
         <button type="button" class="chip" id="chip-claimed">✓ My Claimed</button>
       </div>
 
@@ -471,6 +472,7 @@
     let ossRepos = [];
     let claimed = loadClaimed();
     let claimedOnly = false;
+    let noCardOnly = false;
 
     function loadClaimed() {
       try {
@@ -530,6 +532,7 @@
     function applyQueryParams() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("claimed") === "1") claimedOnly = true;
+      if (params.get("nocard") === "1") noCardOnly = true;
       const tab = params.get("tab");
       if (["stacks", "oss", "suggest"].includes(tab)) switchTab(tab);
       const map = { q: "search", category: "category-filter", eligibility: "elig-filter", status: "status-filter", sort: "sort-by" };
@@ -555,6 +558,7 @@
         if (v && v !== defaults[k]) params.set(k, v);
       }
       if (claimedOnly) params.set("claimed", "1");
+      if (noCardOnly) params.set("nocard", "1");
       const qs = params.toString();
       history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
     }
@@ -563,7 +567,7 @@
       const q = document.getElementById("search").value.trim();
       const cat = document.getElementById("category-filter").value;
       const elig = document.getElementById("elig-filter").value;
-      const isAll = !q && cat === "all" && elig === "all" && !claimedOnly;
+      const isAll = !q && cat === "all" && elig === "all" && !claimedOnly && !noCardOnly;
       document.getElementById("chip-all").classList.toggle("active", isAll);
       document.getElementById("chip-ai").classList.toggle("active", cat === "AI & LLMs");
       document.getElementById("chip-cloud").classList.toggle("active", cat === "Cloud & Hosting");
@@ -571,6 +575,7 @@
       document.getElementById("chip-startups").classList.toggle("active", cat === "Startup Credits");
       document.getElementById("chip-oss").classList.toggle("active", cat === "Open Source Perks");
       document.getElementById("chip-swag").classList.toggle("active", cat === "Hackathons & Swag");
+      document.getElementById("chip-nocard").classList.toggle("active", noCardOnly);
       document.getElementById("chip-claimed").classList.toggle("active", claimedOnly);
     }
 
@@ -589,6 +594,7 @@
         if (st !== "open" && st !== "all" && d["Status"] !== st) return false;
         if (cat !== "all" && d["Category"] !== cat) return false;
         if (elig !== "all" && !(d["Eligibility"] || "").toLowerCase().includes(elig.toLowerCase())) return false;
+        if (noCardOnly && (d["Card Required"] || "No").toLowerCase() === "yes") return false;
         if (claimedOnly && !claimed.has(d["Title"])) return false;
         if (q) {
           const hay = `${d["Title"]} ${d["Provider"]} ${d["Category"]} ${d["Estimated Value"]} ${d["Tags"]} ${d["Notes"]}`.toLowerCase();
@@ -632,7 +638,9 @@
         tdVal.appendChild(vb);
 
         const tdElig = document.createElement("td");
-        tdElig.textContent = d["Eligibility"];
+        const cardReq = d["Card Required"] || "No";
+        const cardTxt = cardReq === "No" ? "No Card" : (cardReq === "Yes" ? "Card Req." : cardReq);
+        tdElig.innerHTML = `<div>${d["Eligibility"]}</div><div style="font-size:0.74rem; color:${cardReq === 'No' ? '#4ade80' : '#fbbf24'};">${cardTxt}${d["Last Verified"] ? ` · Verified ${d["Last Verified"]}` : ""}</div>`;
 
         const tdStat = document.createElement("td");
         const sb = document.createElement("span");
@@ -799,6 +807,7 @@
       document.getElementById("status-filter").value = "open";
       document.getElementById("sort-by").value = "category";
       claimedOnly = false;
+      noCardOnly = false;
     }
 
     async function init() {
@@ -841,6 +850,10 @@
       document.getElementById("chip-oss").addEventListener("click", () => {
         const el = document.getElementById("category-filter");
         el.value = el.value === "Open Source Perks" ? "all" : "Open Source Perks";
+        render();
+      });
+      document.getElementById("chip-nocard").addEventListener("click", () => {
+        noCardOnly = !noCardOnly;
         render();
       });
       document.getElementById("chip-swag").addEventListener("click", () => {
