@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-05T20:15:05.356282+00:00",
-  "total": 13,
+  "generated_at": "2026-12-06T06:58:24.760393+00:00",
+  "total": 14,
   "items": [
     {
       "full_name": "Panniantong/Agent-Reach",
       "category": "Free APIs",
-      "stars": 117377,
+      "stars": 117468,
       "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
       "url": "https://github.com/Panniantong/Agent-Reach",
       "updated_at": "2026-12-04"
@@ -13,7 +13,7 @@
     {
       "full_name": "public-api-lists/public-api-lists",
       "category": "Free APIs",
-      "stars": 16525,
+      "stars": 16527,
       "description": "A curated list of free public APIs — searchable, community-maintained, with a free JSON API.",
       "url": "https://github.com/public-api-lists/public-api-lists",
       "updated_at": "2026-09-14"
@@ -21,10 +21,10 @@
     {
       "full_name": "is-a-dev/register",
       "category": "Free Dev Tools",
-      "stars": 11973,
+      "stars": 11978,
       "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
       "url": "https://github.com/is-a-dev/register",
-      "updated_at": "2026-12-05"
+      "updated_at": "2026-12-06"
     },
     {
       "full_name": "AgnesAI-Labs/AgnesAI-Models",
@@ -45,7 +45,7 @@
     {
       "full_name": "intentfreedomain/FreeDomain",
       "category": "Free Dev Tools",
-      "stars": 3002,
+      "stars": 3007,
       "description": "A Free Domain For Everyone.",
       "url": "https://github.com/intentfreedomain/FreeDomain",
       "updated_at": "2026-11-12"
@@ -77,7 +77,7 @@
     {
       "full_name": "hanzohanzhe/Grandet",
       "category": "Free APIs",
-      "stars": 1727,
+      "stars": 1740,
       "description": "Find the cheapest API for any model and connect it from your AI agent: Grandet Skill and an anonymous MCP server, backed by listed prices from 1,800+ official, inference and relay ",
       "url": "https://github.com/hanzohanzhe/Grandet",
       "updated_at": "2026-11-07"
@@ -85,7 +85,7 @@
     {
       "full_name": "panxunying/ai-coding-welfare",
       "category": "Free APIs",
-      "stars": 1473,
+      "stars": 1474,
       "description": "AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 | Free Claude Code & Codex API credits directory",
       "url": "https://github.com/panxunying/ai-coding-welfare",
       "updated_at": "2026-12-05"
@@ -93,18 +93,26 @@
     {
       "full_name": "nejib1/Free-LLM",
       "category": "Free APIs",
-      "stars": 1243,
-      "description": "77 free LLM API providers & 450+ free models — free AI API keys with rate limits & no-card options, verified daily. Gemini, Groq, NVIDIA NIM, OpenRouter, DeepSeek, Qwen… + Free-LLM",
+      "stars": 1249,
+      "description": "78 free LLM API providers & 460+ free models — free AI API keys with rate limits & no-card options, verified daily. Gemini, Groq, NVIDIA NIM, OpenRouter, DeepSeek, Qwen… + Free-LLM",
       "url": "https://github.com/nejib1/Free-LLM",
-      "updated_at": "2026-12-05"
+      "updated_at": "2026-12-06"
+    },
+    {
+      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+      "category": "Free APIs",
+      "stars": 1223,
+      "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+      "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+      "updated_at": "2026-12-04"
     },
     {
       "full_name": "llf007/public-apis-cn",
       "category": "Free APIs",
-      "stars": 1082,
+      "stars": 1083,
       "description": "🔥 将 public-apis 项目翻译为中文版，并收集添加国内常用 API，欢迎大家点赞 🌟 和贡献一行好用的 API，让这个项目成为中文版的免费 API 大全。",
       "url": "https://github.com/llf007/public-apis-cn",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-06"
     }
   ]
 }
