@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T20:28:32.419958+00:00",
-  "as_of_date": "2026-12-09",
+  "generated_at": "2026-12-10T14:03:22.773711+00:00",
+  "as_of_date": "2026-12-10",
   "total": 59,
   "broken_links": [
     "Azure for Students (https://azure.microsoft.com/en-us/free/students/): The read operation timed out"
@@ -16,7 +16,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://aistudio.google.com/",
       "Tags": "ai;gemini;api;llm",
       "Notes": "Free-tier rate-limited Gemini API access for prototyping and learning."
@@ -31,7 +31,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://cloud.google.com/free",
       "Tags": "cloud;gcp;credits;vm",
       "Notes": "90-day $300 new-account credits plus permanent Always Free tier services."
@@ -46,7 +46,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://cloud.google.com/startup",
       "Tags": "startup;cloud;ai;credits",
       "Notes": "Cloud and AI startup credits for eligible early-stage startups."
@@ -61,7 +61,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.kaggle.com/code",
       "Tags": "gpu;tpu;ml;notebooks",
       "Notes": "Free weekly GPU and TPU quota for ML experiments and competitions."
@@ -76,7 +76,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://colab.research.google.com/",
       "Tags": "python;gpu;ml;jupyter",
       "Notes": "Browser-based Python notebooks with free GPU access for learning."
@@ -91,7 +91,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://huggingface.co/spaces",
       "Tags": "ai;ml;hosting;models",
       "Notes": "Host Gradio/Streamlit/Docker AI demos free on CPU Spaces."
@@ -106,7 +106,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://console.groq.com/",
       "Tags": "llm;api;inference",
       "Notes": "Free developer rate-limited API access for fast open-weight models."
@@ -121,7 +121,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://education.github.com/pack",
       "Tags": "student;bundle;domains;cloud",
       "Notes": "Flagship bundle of free cloud credits, domains, IDEs, and dev tools for verified students."
@@ -136,7 +136,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://github.com/features/copilot",
       "Tags": "copilot;ai;ide;student",
       "Notes": "Free monthly tier for all developers and Pro access for verified students/OSS maintainers."
@@ -151,7 +151,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://github.com/features/actions",
       "Tags": "ci;cd;automation",
       "Notes": "Unlimited CI/CD minutes for public repositories plus 2,000 mins/month private."
@@ -166,7 +166,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://github.com/features/codespaces",
       "Tags": "ide;cloud;containers",
       "Notes": "Monthly free core-hours and storage quota for cloud dev environments."
@@ -181,7 +181,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://pages.github.com/",
       "Tags": "hosting;static;portfolio",
       "Notes": "Free HTTPS hosting directly from GitHub repositories for portfolios and docs."
@@ -196,7 +196,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://workers.cloudflare.com/",
       "Tags": "edge;serverless;hosting",
       "Notes": "Generous free daily Workers requests and unlimited static Pages bandwidth."
@@ -211,7 +211,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.oracle.com/cloud/free/",
       "Tags": "vps;arm;linux;cloud",
       "Notes": "Permanent Always Free ARM compute instances and autonomous databases."
@@ -226,7 +226,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://aws.amazon.com/free/",
       "Tags": "aws;cloud;serverless",
       "Notes": "New-account AWS credits plus Always Free Lambda/DynamoDB/S3 limits."
@@ -241,7 +241,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://aws.amazon.com/activate/",
       "Tags": "aws;startup;credits",
       "Notes": "Cloud credits and technical support for eligible early-stage startups."
@@ -271,7 +271,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.microsoft.com/en-us/startups",
       "Tags": "startup;azure;ai;credits",
       "Notes": "Azure credits, AI services, and dev tools for early-stage founders."
@@ -286,7 +286,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.digitalocean.com/github-students",
       "Tags": "student;vps;cloud",
       "Notes": "$200 in cloud credits valid for 1 year via GitHub Student Developer Pack."
@@ -301,7 +301,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://vercel.com/pricing",
       "Tags": "nextjs;frontend;hosting",
       "Notes": "Zero-config preview deployments and free hosting for personal projects."
@@ -316,7 +316,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.netlify.com/pricing/",
       "Tags": "static;hosting;forms",
       "Notes": "Free continuous deployment, edge functions, and HTTPS for personal sites."
@@ -331,7 +331,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://render.com/pricing",
       "Tags": "python;node;hosting",
       "Notes": "Free static sites and hobby web service hosting for side projects."
@@ -346,7 +346,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://supabase.com/pricing",
       "Tags": "postgres;auth;backend",
       "Notes": "2 free projects with Postgres database, Auth, Edge Functions, and Storage."
@@ -361,7 +361,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://neon.tech/pricing",
       "Tags": "postgres;database;serverless",
       "Notes": "Free branching serverless PostgreSQL databases for apps and AI prototypes."
@@ -376,7 +376,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.mongodb.com/students",
       "Tags": "nosql;database;student",
       "Notes": "Permanent free M0 sandbox cluster plus student credits via GitHub Pack."
@@ -391,7 +391,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.jetbrains.com/community/education/",
       "Tags": "ide;python;java;student",
       "Notes": "Free PyCharm Pro, IntelliJ IDEA Ultimate, and WebStorm for students."
@@ -406,7 +406,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.figma.com/education/",
       "Tags": "design;ui;ux;student",
       "Notes": "Full Figma Professional collaboration features free for verified students."
@@ -421,7 +421,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.notion.so/product/notion-for-education",
       "Tags": "notes;docs;student",
       "Notes": "Free Notion Plus plan for students with a verified university email."
@@ -436,7 +436,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.canva.com/education/",
       "Tags": "design;presentations;student",
       "Notes": "Free premium templates and design tools for eligible education users."
@@ -451,7 +451,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://nc.me/",
       "Tags": "domain;ssl;student",
       "Notes": "1-year free .me domain registration and SSL via GitHub Student Pack."
@@ -466,7 +466,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://tailscale.com/pricing",
       "Tags": "vpn;networking;homelab",
       "Notes": "Secure WireGuard mesh network free for up to 3 users and 100 devices."
@@ -481,7 +481,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://sentry.io/for/open-source/",
       "Tags": "monitoring;errors;oss",
       "Notes": "Free error tracking for solo devs and sponsored plans for open-source projects."
@@ -496,7 +496,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://github.com/1Password/1password-teams-open-source",
       "Tags": "security;oss;secrets",
       "Notes": "Free 1Password Teams accounts for active open-source project maintainers."
@@ -511,7 +511,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://docsearch.algolia.com/",
       "Tags": "search;docs;oss",
       "Notes": "Free instant search indexing for open-source project documentation sites."
@@ -526,7 +526,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.postman.com/student-program/",
       "Tags": "api;testing;student",
       "Notes": "Free API certification program, community perks, and student events."
@@ -541,7 +541,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.docker.com/pricing/",
       "Tags": "containers;devops;free",
       "Notes": "Free containerization tools for personal projects, learning, and OSS."
@@ -556,7 +556,7 @@
       "Region": "Global",
       "Expiry": "Seasonal",
       "Status": "Seasonal",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://summerofcode.withgoogle.com/",
       "Tags": "opensource;stipend;mentorship",
       "Notes": "Annual global paid open-source mentorship program with certificates & perks."
@@ -571,7 +571,7 @@
       "Region": "Global",
       "Expiry": "Seasonal",
       "Status": "Seasonal",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.outreachy.org/",
       "Tags": "opensource;stipend;remote",
       "Notes": "Remote paid 3-month open-source internships run twice a year."
@@ -586,7 +586,7 @@
       "Region": "Global",
       "Expiry": "Seasonal",
       "Status": "Seasonal",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://mentorship.lfx.linuxfoundation.org/",
       "Tags": "linux;cloud;cncf;stipend",
       "Notes": "Paid mentorships on CNCF, Kubernetes, and Linux Foundation open-source projects."
@@ -601,7 +601,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://mlh.io/seasons/2026/events",
       "Tags": "hackathons;swag;prizes",
       "Notes": "Global student hackathon league with free workshops, swag, and sponsor prizes."
@@ -616,7 +616,7 @@
       "Region": "Global",
       "Expiry": "Seasonal",
       "Status": "Seasonal",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://hacktoberfest.com/",
       "Tags": "opensource;hacktoberfest;community",
       "Notes": "Annual October celebration of open-source contributions and maintainer support."
@@ -631,7 +631,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.freecodecamp.org/",
       "Tags": "learning;certs;python;web",
       "Notes": "Free hands-on curriculum and verified developer certifications."
@@ -646,7 +646,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://cs50.harvard.edu/",
       "Tags": "cs;python;ai;free",
       "Notes": "Free Harvard computer science, Python, web, and AI courses online."
@@ -661,7 +661,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://fullstackopen.com/en/",
       "Tags": "react;node;typescript;free",
       "Notes": "Free modern React, Node.js, GraphQL, and TypeScript curriculum."
@@ -676,7 +676,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://openrouter.ai/models",
       "Tags": "ai;llm;api;no-card",
       "Notes": "Unified OpenAI-compatible API with zero-cost :free community & open-weight models."
@@ -691,7 +691,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://cloud.cerebras.ai/",
       "Tags": "ai;inference;llm;no-card",
       "Notes": "Ultra-fast Llama/Qwen token generation free developer tier without credit card."
@@ -706,7 +706,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://console.mistral.ai/",
       "Tags": "ai;llm;api;no-card",
       "Notes": "Free Experiment tier for Mistral & Codestral models with rate-limited API keys."
@@ -721,7 +721,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://upstash.com/pricing",
       "Tags": "redis;serverless;queue;no-card",
       "Notes": "Serverless Redis and QStash message queue free tier for side projects."
@@ -736,7 +736,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://turso.tech/pricing",
       "Tags": "database;sqlite;edge;no-card",
       "Notes": "Generous free edge SQLite/LibSQL tier with row reads & storage included."
@@ -751,7 +751,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://resend.com/pricing",
       "Tags": "email;api;devtools;no-card",
       "Notes": "Modern developer email API with 100 emails/day & 3,000/month free."
@@ -766,7 +766,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://clerk.com/pricing",
       "Tags": "auth;saas;nextjs;no-card",
       "Notes": "Drop-in authentication & user management free up to 10,000 monthly active users."
@@ -781,7 +781,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://posthog.com/pricing",
       "Tags": "analytics;feature-flags;no-card",
       "Notes": "1M analytics events, 5,000 session replays & 1M feature flag requests free monthly."
@@ -796,7 +796,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://appwrite.io/pricing",
       "Tags": "baas;backend;storage;no-card",
       "Notes": "Open-source Backend-as-a-Service free cloud tier for web and mobile apps."
@@ -811,7 +811,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://cursor.com/students",
       "Tags": "ai;ide;student;coding",
       "Notes": "Verified university students get free Cursor Pro access for AI coding."
@@ -826,7 +826,7 @@
       "Region": "Global",
       "Expiry": "2027-01-04",
       "Status": "Expiring Soon",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://fellowship.mlh.io/",
       "Tags": "fellowship;oss;internship;deadline",
       "Notes": "12-week remote software engineering & open-source fellowship (Spring 2027 deadline: Jan 4, 2027)."
@@ -841,7 +841,7 @@
       "Region": "Global",
       "Expiry": "2027-02-28",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://imaginecup.microsoft.com/",
       "Tags": "startup;student;ai;deadline",
       "Notes": "Global student startup & AI competition with Azure credits and mentorship (deadline: Feb 28, 2027)."
@@ -856,7 +856,7 @@
       "Region": "Global",
       "Expiry": "Seasonal",
       "Status": "Seasonal",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://education.github.com/experts",
       "Tags": "student;community;github;grants",
       "Notes": "Student leader program offering technical community training, swag, and campus event support."
@@ -871,7 +871,7 @@
       "Region": "India & Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://devfolio.co/hackathons",
       "Tags": "hackathons;india;bounties;no-card",
       "Notes": "Largest directory of live Indian and global student/builder hackathons with cash bounties."
@@ -886,7 +886,7 @@
       "Region": "Global",
       "Expiry": "Ongoing",
       "Status": "Active",
-      "Last Verified": "2026-12-09",
+      "Last Verified": "2026-12-10",
       "Official URL": "https://www.kaggle.com/competitions",
       "Tags": "ai;ml;prizes;no-card",
       "Notes": "Ongoing and time-bound ML/LLM competitions with cash prize pools and free GPU/TPU."
