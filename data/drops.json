@@ -1,10 +1,9 @@
 {
-  "generated_at": "2026-12-17T12:45:23.211607+00:00",
+  "generated_at": "2026-12-17T21:56:50.472466+00:00",
   "as_of_date": "2026-12-17",
   "total": 59,
   "broken_links": [
-    "Azure for Students (https://azure.microsoft.com/en-us/free/students/): The read operation timed out",
-    "Clerk Free Auth Tier (https://clerk.com/pricing): <urlopen error timed out>"
+    "Azure for Students (https://azure.microsoft.com/en-us/free/students/): The read operation timed out"
   ],
   "drops": [
     {
