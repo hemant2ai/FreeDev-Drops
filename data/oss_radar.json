@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T12:24:18.866546+00:00",
+  "generated_at": "2026-12-18T21:53:13.411350+00:00",
   "total": 13,
   "items": [
     {
       "full_name": "Panniantong/Agent-Reach",
       "category": "Free APIs",
-      "stars": 121855,
+      "stars": 121939,
       "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
       "url": "https://github.com/Panniantong/Agent-Reach",
       "updated_at": "2026-12-12"
@@ -13,7 +13,7 @@
     {
       "full_name": "public-api-lists/public-api-lists",
       "category": "Free APIs",
-      "stars": 16623,
+      "stars": 16626,
       "description": "A curated list of free public APIs — searchable, community-maintained, with a free JSON API.",
       "url": "https://github.com/public-api-lists/public-api-lists",
       "updated_at": "2026-09-14"
@@ -21,7 +21,7 @@
     {
       "full_name": "is-a-dev/register",
       "category": "Free Dev Tools",
-      "stars": 12168,
+      "stars": 12170,
       "description": "Grab your own sweet-looking '.is-a.dev' subdomain.",
       "url": "https://github.com/is-a-dev/register",
       "updated_at": "2026-12-18"
@@ -45,7 +45,7 @@
     {
       "full_name": "intentfreedomain/FreeDomain",
       "category": "Free Dev Tools",
-      "stars": 3165,
+      "stars": 3170,
       "description": "A Free Domain For Everyone.",
       "url": "https://github.com/intentfreedomain/FreeDomain",
       "updated_at": "2026-11-12"
@@ -53,7 +53,7 @@
     {
       "full_name": "open-domains/register",
       "category": "Free Dev Tools",
-      "stars": 2618,
+      "stars": 2617,
       "description": "Free subdomains for personal sites, open-source projects, and more.",
       "url": "https://github.com/open-domains/register",
       "updated_at": "2026-07-31"
@@ -61,7 +61,7 @@
     {
       "full_name": "hanzohanzhe/Grandet",
       "category": "Free APIs",
-      "stars": 2002,
+      "stars": 2014,
       "description": "Find the cheapest API for any model and connect it from your AI agent: Grandet Skill and an anonymous MCP server, backed by listed prices from 1,800+ official, inference and relay ",
       "url": "https://github.com/hanzohanzhe/Grandet",
       "updated_at": "2026-11-07"
@@ -69,7 +69,7 @@
     {
       "full_name": "wdhdev/free-for-life",
       "category": "Free Dev Tools",
-      "stars": 1833,
+      "stars": 1832,
       "description": "A huge list of great stuff you can get for free!",
       "url": "https://github.com/wdhdev/free-for-life",
       "updated_at": "2026-12-13"
@@ -77,7 +77,7 @@
     {
       "full_name": "xiaoY233/Chat2API",
       "category": "Free APIs",
-      "stars": 1762,
+      "stars": 1764,
       "description": "Chat2API enables zero-cost access to leading AI models by leveraging official web UIs. It supports providers such as DeepSeek, GLM, Kimi, MiniMax, Qwen, and Z.ai, and seamlessly in",
       "url": "https://github.com/xiaoY233/Chat2API",
       "updated_at": "2026-05-28"
@@ -85,7 +85,7 @@
     {
       "full_name": "panxunying/ai-coding-welfare",
       "category": "Free APIs",
-      "stars": 1648,
+      "stars": 1651,
       "description": "AI Coding 福利站导航：免费白嫖 Claude Code / Codex 的 API 中转站与公益站合集，注册送免费额度、邀请码、每日签到，模型价格每 6 小时自动更新，附一键配置脚本 | Free Claude Code & Codex API credits directory",
       "url": "https://github.com/panxunying/ai-coding-welfare",
       "updated_at": "2026-12-18"
@@ -93,7 +93,7 @@
     {
       "full_name": "nejib1/Free-LLM",
       "category": "Free APIs",
-      "stars": 1356,
+      "stars": 1358,
       "description": "83 free LLM API providers & 480+ free models — free AI API keys with rate limits & no-card options, verified daily. Gemini, Groq, NVIDIA NIM, OpenRouter, DeepSeek, Qwen… + Free-LLM",
       "url": "https://github.com/nejib1/Free-LLM",
       "updated_at": "2026-12-18"
@@ -101,7 +101,7 @@
     {
       "full_name": "llf007/public-apis-cn",
       "category": "Free APIs",
-      "stars": 1091,
+      "stars": 1092,
       "description": "🔥 将 public-apis 项目翻译为中文版，并收集添加国内常用 API，欢迎大家点赞 🌟 和贡献一行好用的 API，让这个项目成为中文版的免费 API 大全。",
       "url": "https://github.com/llf007/public-apis-cn",
       "updated_at": "2026-12-18"
